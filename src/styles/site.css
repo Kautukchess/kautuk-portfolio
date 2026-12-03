@@ -422,6 +422,102 @@ em {
   height: 20px;
 }
 
+
+/* Tablet and phone menu: a two-line button that turns into a cross, and a panel under the header. */
+.mobile-menu {
+  display: none;
+}
+
+.menu-button {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 200ms var(--ease-out);
+}
+
+.menu-button[aria-expanded="true"] span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--page-pad) 24px;
+  border-bottom: 1px solid var(--board-line-strong);
+  background: var(--color-background);
+  box-shadow: 0 24px 40px -28px oklch(0 0 0 / 0.35);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 0s linear 200ms;
+}
+
+.menu-panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.menu-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-panel li a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--board-line);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-cta {
+  display: inline-flex;
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-panel[data-open] {
+    transform: none;
+  }
+
+  .menu-button span {
+    transition: none;
+  }
+}
+
 /* ---------- Layout ---------- */
 
 :root {
@@ -2050,8 +2146,21 @@ main > .section:nth-of-type(even) {
 /* ---------- Tablet ---------- */
 
 @media (max-width: 960px) {
-  .site-nav {
+  .site-nav,
+  .header-cta {
     display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .site-header-inner {
+    gap: 12px;
+  }
+
+  .brand strong {
+    white-space: nowrap;
   }
 
   /* One column: the map sits above the habits and stays pinned under the header. */

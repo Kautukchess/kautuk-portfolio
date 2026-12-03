@@ -1,5 +1,11 @@
+import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { profile, sections } from "@/content/portfolio";
+
+const links = sections.filter((s) => s.nav).map((s) => ({ href: `#${s.id}`, label: s.nav! }));
+const cta = profile.resumeUrl
+  ? { href: profile.resumeUrl, label: "Résumé", arrow: "↓" }
+  : { href: "#contact", label: "Let’s talk", arrow: "↗" };
 
 export function SiteHeader() {
   return (
@@ -15,24 +21,17 @@ export function SiteHeader() {
           </span>
         </a>
         <nav className="site-nav" aria-label="Main">
-          {sections
-            .filter((s) => s.nav)
-            .map((s) => (
-              <a key={s.id} href={`#${s.id}`}>
-                {s.nav}
-              </a>
-            ))}
+          {links.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
         </nav>
         <ThemeToggle />
-        {profile.resumeUrl ? (
-          <a className="text-action header-cta" href={profile.resumeUrl}>
-            Résumé <span aria-hidden="true">↓</span>
-          </a>
-        ) : (
-          <a className="text-action header-cta" href="#contact">
-            Let’s talk <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <a className="text-action header-cta" href={cta.href}>
+          {cta.label} <span aria-hidden="true">{cta.arrow}</span>
+        </a>
+        <MobileMenu links={links} cta={cta} />
       </div>
     </header>
   );
