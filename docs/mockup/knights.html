@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knight options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root { --bg: oklch(0.985 0.004 100); --ink: oklch(0.22 0.015 255); --soft: oklch(0.45 0.014 255); --line: oklch(0.22 0.015 255 / .09); --accent: oklch(0.43 0.095 160); --wash: oklch(0.43 0.095 160 / .09); }
+.dark { --bg: oklch(0.19 0.012 255); --ink: oklch(0.95 0.008 100); --soft: oklch(0.76 0.012 250); --line: oklch(0.95 0.008 100 / .07); --accent: oklch(0.76 0.12 250); --wash: oklch(0.76 0.12 250 / .1); }
+body { margin: 0; font: 400 15px/1.5 "IBM Plex Sans", sans-serif; }
+.row { background: var(--bg); color: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.opt { position: relative; padding: 28px 24px 22px; border-right: 1px solid var(--line);
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 25%); }
+.opt h2 { font: 600 17px/1.2 "IBM Plex Sans"; margin: 0 0 4px; }
+.opt p { margin: 0 0 18px; color: var(--soft); font-size: 14px; max-width: 34ch; }
+.opt b { position: absolute; top: 28px; right: 24px; font: 500 13px/1 "IBM Plex Mono"; color: var(--accent); }
+.stage { height: 300px; display: grid; place-items: end center; }
+.stage svg { height: 260px; width: auto; }
+.sq { fill: var(--wash); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="smooth" d="M60 212 C62 196 63 186 66 176 C70 164 78 156 84 150 C72 150 60 150 50 147 C38 144 28 138 24 128 C20 118 22 110 28 104 C38 92 50 80 62 70 C74 60 86 52 96 46 L104 26 L112 14 L120 32 C140 40 158 58 168 82 C176 104 178 130 174 156 C170 180 164 198 160 212 Z"/>
+    <path id="facet" d="M60 212 L64 178 L84 150 L50 148 L24 130 L26 106 L62 70 L96 46 L112 12 L122 36 L156 56 L176 104 L172 160 L160 212 Z"/>
+  </defs>
+</svg>
+
+<template id="opts">
+  <div class="opt"><b>A</b><h2>Geometric facets</h2><p>Straight cuts only, like a logo mark. Two inner facet lines give it depth.</p>
+    <div class="stage"><svg viewBox="0 0 200 260"><rect class="sq" x="20" y="150" width="160" height="110"/>
+      <g fill="var(--bg)" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="miter">
+        <use href="#facet"/><path d="M84 150 L122 104 L156 56 M62 70 L122 104" fill="none" stroke-width="1.6"/>
+        <path d="M50 212 H170 L174 226 H46 Z"/><path d="M40 230 H180 L188 252 H32 Z"/></g></svg></div></div>
+
+  <div class="opt"><b>B</b><h2>Solid silhouette</h2><p>One crisp shape, no inner lines. Ink in light mode, paper tone in dark.</p>
+    <div class="stage"><svg viewBox="0 0 200 260"><rect class="sq" x="20" y="150" width="160" height="110"/>
+      <g fill="var(--ink)"><use href="#smooth"/><rect x="52" y="214" width="116" height="11" rx="1"/><path d="M42 229 H178 L186 252 H34 Z"/></g></svg></div></div>
+
+  <div class="opt"><b>C</b><h2>Built from the board</h2><p>The knight made of grid squares, so it looks like it is part of the board itself.</p>
+    <div class="stage"><svg viewBox="0 0 200 260" id="pix"><rect class="sq" x="20" y="150" width="160" height="110"/></svg></div></div>
+
+  <div class="opt"><b>D</b><h2>Single line</h2><p>One continuous outline at an even weight. Light and quiet, no face details.</p>
+    <div class="stage"><svg viewBox="0 0 200 260"><rect class="sq" x="20" y="150" width="160" height="110"/>
+      <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#smooth"/><path d="M50 218 H170 M38 244 H182 M44 232 H176"/></g></svg></div></div>
+</template>
+
+<div class="row" id="light"></div>
+<div class="row dark" id="dark"></div>
+
+<script>
+  const t = document.getElementById("opts");
+  for (const id of ["light", "dark"]) document.getElementById(id).append(t.content.cloneNode(true));
+  const rows = [
+    "......#...",
+    ".....###..",
+    "....######",
+    "..########",
+    ".#########",
+    "##########",
+    "###..#####",
+    ".....#####",
+    "....######",
+    "...#######",
+    "...#######",
+    "..########",
+    ".#########",
+  ];
+  document.querySelectorAll("#pix").forEach(svg => {
+    const s = 17, ox = 15, oy = 30;
+    rows.forEach((r, y) => [...r].forEach((c, x) => {
+      if (c !== "#") return;
+      const q = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      q.setAttribute("x", ox + x * s + 1); q.setAttribute("y", oy + y * s + 1);
+      q.setAttribute("width", s - 2); q.setAttribute("height", s - 2);
+      q.setAttribute("fill", y === 11 ? "var(--accent)" : "var(--ink)");
+      svg.append(q);
+    }));
+  });
+</script>
+</body>
+</html>

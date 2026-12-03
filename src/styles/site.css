@@ -1,0 +1,2250 @@
+/*
+ * Tailwind v4 entry (through @tailwindcss/postcss). Keep every @import in this top block.
+ * Web fonts are not @imported here: the main site loads Geist with next/font in
+ * src/app/layout.tsx, and the board version links its fonts in src/app/board/layout.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --font-editorial: var(--font-serif);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-paper: var(--paper);
+  --color-ink-soft: var(--ink-soft);
+  --color-forest: var(--forest);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-rule: var(--rule);
+  --color-grid-line: var(--grid-line);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.2rem;
+  --font-body: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-code: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  /* No serif in this design: the editorial token falls back to the body face. */
+  --font-serif: var(--font-body);
+  --background: oklch(0.992 0.003 100);
+  --foreground: oklch(0.22 0.015 255);
+  --paper: oklch(0.978 0.006 100);
+  --ink-soft: oklch(0.46 0.014 255);
+  --forest: oklch(0.43 0.095 160);
+  --forest-strong: oklch(0.34 0.082 160);
+  --cobalt: oklch(0.49 0.16 250);
+  --cobalt-wash: oklch(0.94 0.028 246);
+  --rule: oklch(0.87 0.01 250);
+  --grid-line: oklch(0.87 0.01 250 / 42%);
+  --card: oklch(0.998 0.002 100);
+  --card-foreground: oklch(0.22 0.015 255);
+  --popover: oklch(0.998 0.002 100);
+  --popover-foreground: oklch(0.22 0.015 255);
+  --primary: oklch(0.43 0.095 160);
+  --primary-foreground: oklch(0.992 0.003 100);
+  --secondary: oklch(0.955 0.007 250);
+  --secondary-foreground: oklch(0.22 0.015 255);
+  --muted: oklch(0.955 0.007 250);
+  --muted-foreground: oklch(0.46 0.014 255);
+  --accent: oklch(0.94 0.028 246);
+  --accent-foreground: oklch(0.42 0.14 250);
+  --destructive: oklch(0.56 0.19 25);
+  --destructive-foreground: oklch(0.992 0.003 100);
+  --border: oklch(0.87 0.01 250);
+  --input: oklch(0.87 0.01 250);
+  --ring: oklch(0.43 0.095 160);
+  --chart-1: oklch(0.43 0.095 160);
+  --chart-2: oklch(0.49 0.16 250);
+  --chart-3: oklch(0.64 0.13 75);
+  --chart-4: oklch(0.57 0.13 28);
+  --chart-5: oklch(0.57 0.1 205);
+  --sidebar: oklch(0.978 0.006 100);
+  --sidebar-foreground: oklch(0.22 0.015 255);
+  --sidebar-primary: oklch(0.43 0.095 160);
+  --sidebar-primary-foreground: oklch(0.992 0.003 100);
+  --sidebar-accent: oklch(0.94 0.028 246);
+  --sidebar-accent-foreground: oklch(0.42 0.14 250);
+  --sidebar-border: oklch(0.87 0.01 250);
+  --sidebar-ring: oklch(0.43 0.095 160);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.165 0.004 260);
+  --foreground: oklch(0.95 0.006 90);
+  --paper: oklch(0.2 0.005 260);
+  --ink-soft: oklch(0.73 0.008 260);
+  --forest: oklch(0.78 0.11 250);
+  --forest-strong: oklch(0.85 0.09 250);
+  --cobalt: oklch(0.82 0.08 225);
+  --cobalt-wash: oklch(0.27 0.03 245);
+  --rule: oklch(0.33 0.006 260);
+  --grid-line: oklch(0.33 0.006 260 / 55%);
+  --card: oklch(0.2 0.005 260);
+  --card-foreground: oklch(0.95 0.006 90);
+  --popover: oklch(0.2 0.005 260);
+  --popover-foreground: oklch(0.95 0.006 90);
+  --primary: oklch(0.78 0.11 250);
+  --primary-foreground: oklch(0.165 0.004 260);
+  --secondary: oklch(0.235 0.005 260);
+  --secondary-foreground: oklch(0.95 0.006 90);
+  --muted: oklch(0.235 0.005 260);
+  --muted-foreground: oklch(0.73 0.008 260);
+  --accent: oklch(0.26 0.03 250);
+  --accent-foreground: oklch(0.85 0.09 250);
+  --destructive: oklch(0.7 0.16 25);
+  --destructive-foreground: oklch(0.165 0.004 260);
+  --border: oklch(0.33 0.006 260);
+  --input: oklch(0.33 0.006 260);
+  --ring: oklch(0.78 0.11 250);
+  --chart-1: oklch(0.78 0.11 250);
+  --chart-2: oklch(0.8 0.09 245);
+  --chart-3: oklch(0.82 0.12 80);
+  --chart-4: oklch(0.74 0.14 30);
+  --chart-5: oklch(0.78 0.09 205);
+  --sidebar: oklch(0.2 0.005 260);
+  --sidebar-foreground: oklch(0.95 0.006 90);
+  --sidebar-primary: oklch(0.78 0.11 250);
+  --sidebar-primary-foreground: oklch(0.165 0.004 260);
+  --sidebar-accent: oklch(0.26 0.03 250);
+  --sidebar-accent-foreground: oklch(0.85 0.09 250);
+  --sidebar-border: oklch(0.33 0.006 260);
+  --sidebar-ring: oklch(0.78 0.11 250);
+}
+
+/* ==========================================================================
+   Site system: tokens, controls, header
+   ========================================================================== */
+
+:root {
+  --board-accent: var(--forest);
+  --board-accent-wash: oklch(0.43 0.095 160 / 0.09);
+  --board-line: oklch(0.22 0.015 255 / 0.085);
+  --board-line-strong: oklch(0.22 0.015 255 / 0.2);
+  /* Board squares: a warm light square and a green dark square. */
+  --square-light: oklch(0.955 0.022 95);
+  --square-dark: oklch(0.43 0.095 160 / 0.14);
+  --rank-dark: oklch(0.22 0.015 255 / 0.035);
+  --square-ink: var(--forest);
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  --board-accent: var(--forest);
+  --board-accent-wash: oklch(0.78 0.11 250 / 0.09);
+  --board-line: oklch(0.95 0.006 90 / 0.07);
+  --board-line-strong: oklch(0.95 0.006 90 / 0.16);
+  --square-light: oklch(0.95 0.006 90 / 0.045);
+  --square-dark: oklch(0.78 0.11 250 / 0.12);
+  --rank-dark: oklch(0.95 0.006 90 / 0.028);
+  --square-ink: var(--forest);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-h);
+    background: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: var(--board-accent);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--board-accent);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--board-accent);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 50;
+  padding: 10px 14px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-weight: 600;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Shared controls ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font: 500 15px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.16s var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button-solid {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.button-solid:hover {
+  background: var(--board-accent);
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease-out);
+}
+
+.text-link:hover {
+  background-size: calc(100% - 24px) 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover .arrow,
+  .contact-email:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Emphasis is colour only: same face, same weight. */
+em {
+  font-style: normal;
+  color: var(--board-accent);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--board-line-strong);
+  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.brand strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brand small {
+  color: var(--color-ink-soft);
+  font: 500 12px/1 var(--font-code);
+}
+
+.site-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+.site-nav a:hover {
+  color: var(--color-foreground);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 999px;
+}
+
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-foreground);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.theme-toggle button:hover {
+  background: var(--board-accent-wash);
+}
+
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--board-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--board-line-strong);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 20px;
+}
+
+/* ---------- Layout ---------- */
+
+:root {
+  --page-max: 1200px;
+  --page-pad: clamp(20px, 4vw, 48px);
+}
+
+.site {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+/* Board lines: eight columns down the whole page, aligned to the content edges.
+   Section rules cross them, so the page reads as rows of a board without any notation. */
+main {
+  position: relative;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+  border-inline: 1px solid var(--board-line);
+  /* one 1px line at the left of each eighth; sized tiles avoid sub-pixel lines vanishing */
+  background: linear-gradient(to right, var(--board-line) 1px, transparent 1px) 0 0 / 12.5% 100%;
+  pointer-events: none;
+}
+
+main > * {
+  position: relative;
+}
+
+/* The line of moves down the left margin (page-line.tsx), outside the content so it never
+   crosses text: drawn in accent as you scroll, a dot per section, dashed ruled-out branches. */
+main > .page-line {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-line svg {
+  display: block;
+}
+
+.page-line path {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.page-line-base {
+  stroke: var(--board-line-strong);
+}
+
+.page-line-chosen {
+  stroke: var(--board-accent);
+  stroke-width: 2;
+}
+
+.page-line-ruled {
+  stroke: var(--color-ink-soft);
+  stroke-dasharray: 3 5;
+  opacity: 0.45;
+}
+
+.page-line-dot {
+  fill: var(--color-background);
+  stroke: var(--board-line-strong);
+  stroke-width: 1.5;
+  transition:
+    fill 200ms var(--ease-out),
+    stroke 200ms var(--ease-out);
+}
+
+.page-line-dot[data-on] {
+  fill: var(--board-accent);
+  stroke: var(--board-accent);
+}
+
+.page-line-stop {
+  fill: var(--color-background);
+  stroke: var(--color-ink-soft);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.site-header-inner {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+}
+
+.brand {
+  align-items: center;
+}
+
+.brand > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-foreground);
+  font: 600 14px/1 var(--font-code);
+  letter-spacing: 0.04em;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.sample-tag {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 2px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font: 600 11px/1 var(--font-code);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Anchor links (nav, doors) glide to their section. Reduced motion turns it off below. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding-top: clamp(48px, 7vw, 96px);
+}
+
+/* Pointer light (desktop mouse only, see hero-pointer.ts): a soft accent glow moved with
+   transform, hidden until the pointer enters the hero. */
+.hero-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--board-accent-wash), transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* A patch of real board squares on the eight columns, fading out away from the code card. */
+.hero-board {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline: max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-content: start;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 38% 50% at 80% 44%, #000 25%, transparent 100%);
+}
+
+.hero-board span {
+  aspect-ratio: 1;
+}
+
+.hero-board .sq-dark {
+  background: var(--square-dark);
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 7px 14px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 999px;
+  background: var(--color-background);
+  font: 500 13px/1.3 var(--font-code);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--board-accent);
+  box-shadow: 0 0 0 4px var(--board-accent-wash);
+}
+
+.hero h1 {
+  font-size: clamp(56px, 8.4vw, 116px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* The name in the same clean sans as the line above, set apart by colour only. */
+.hero h1 em {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: inherit;
+}
+
+.hero-promise {
+  margin: 28px 0 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hero-lede {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  margin-top: 32px;
+}
+
+/* Two doors under the heading: one for recruiters, one for clients. */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 600px;
+  margin-top: 36px;
+  border: 1px solid var(--board-line-strong);
+  background: var(--color-background);
+}
+
+.door {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  transition: background-color 200ms ease;
+}
+
+.door + .door {
+  border-left: 1px solid var(--board-line-strong);
+}
+
+.door small {
+  color: var(--color-ink-soft);
+  font: 500 12px/1.3 var(--font-code);
+  letter-spacing: 0.04em;
+}
+
+.door span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.door .arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms var(--ease-out);
+}
+
+.door:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .door:hover {
+    background: var(--board-accent-wash);
+  }
+
+  .door:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Link-style calls to action, as on the earlier site. */
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-foreground);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--board-line-strong);
+  text-underline-offset: 6px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.text-action:hover {
+  color: var(--board-accent);
+  text-decoration-color: currentColor;
+}
+
+.text-action-primary {
+  color: var(--board-accent);
+  text-decoration-color: currentColor;
+}
+
+.header-cta {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero-visual {
+  justify-self: end;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Profile as code: an editor-style card. Tilts slightly toward the pointer on desktop. */
+.code-card {
+  margin: 0;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 10px;
+  background: var(--color-background);
+  box-shadow:
+    0 1px 0 var(--board-line),
+    0 24px 48px -24px oklch(0.2 0.02 255 / 0.25);
+  overflow: hidden;
+  transform-origin: 50% 50%;
+}
+
+.dark .code-card {
+  box-shadow: 0 24px 48px -24px oklch(0 0 0 / 0.6);
+}
+
+.code-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--board-line-strong);
+  background: var(--board-accent-wash);
+}
+
+.code-card-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--board-line-strong);
+}
+
+.code-card-bar span {
+  margin-left: 10px;
+  color: var(--color-ink-soft);
+  font: 500 12px/1 var(--font-code);
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 20px 22px 24px;
+  overflow-x: auto;
+  font: 400 14px/1.75 var(--font-code);
+}
+
+.code-card .c {
+  color: var(--color-ink-soft);
+}
+
+.code-card .k {
+  color: var(--cobalt);
+}
+
+.code-card .s {
+  color: var(--board-accent);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  padding: 0;
+  border-block: 1px solid var(--board-line-strong);
+  list-style: none;
+}
+
+.facts li {
+  display: grid;
+  gap: 6px;
+  padding: 28px 24px 28px 0;
+}
+
+.facts li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--board-line-strong);
+}
+
+.facts strong {
+  font: 600 clamp(36px, 4vw, 52px) / 1 var(--font-body);
+  letter-spacing: -0.03em;
+}
+
+.facts span {
+  color: var(--color-ink-soft);
+  font-size: 15px;
+}
+
+/* Hero entrance: once, on load. Pure CSS, so it also runs without JavaScript. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-copy > * {
+  animation: enter-rise 640ms var(--ease-out) both;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.hero-copy > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.hero-copy > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.hero-visual {
+  animation: enter-rise 760ms var(--ease-out) 200ms both;
+}
+
+/* ---------- Sections ---------- */
+
+/* Scroll reveal (useSectionReveal): heading first, then the content, 90ms apart. */
+.reveal-ready .section > .container > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+}
+
+.reveal-ready .section.is-in > .container > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready .section > .container > :nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.reveal-ready .section > .container > :nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.reveal-ready .section > .container > :nth-child(n + 4) {
+  transition-delay: 270ms;
+}
+
+.section {
+  padding-block: clamp(80px, 10vw, 128px);
+  border-top: 1px solid var(--board-line-strong);
+}
+
+/* Sections alternate like the light and dark ranks of a board: every other band takes a faint
+   neutral tint. Translucent, so the column lines and the page line still show through. */
+main > .section:nth-of-type(even) {
+  background: var(--rank-dark);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.section-head h2 {
+  font-size: clamp(34px, 4.2vw, 54px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.section-head p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 18px;
+}
+
+/* ---------- Services and skills ---------- */
+
+/* Services as a 2 × 2 patch of board squares: alternating light and dark cells, one line icon
+   each, in the same stroke as the page line. */
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--board-line-strong);
+  list-style: none;
+}
+
+.services li {
+  padding: clamp(28px, 3.4vw, 44px);
+  background: var(--color-background);
+  transition: background-color 200ms ease;
+}
+
+.services li:nth-child(even) {
+  border-left: 1px solid var(--board-line-strong);
+}
+
+.services li:nth-child(n + 3) {
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.service-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* How the card's piece moves, on a 5 x 5 corner of the board. */
+.move-diagram {
+  width: 72px;
+  height: 72px;
+}
+
+.move-sq-dark {
+  fill: var(--board-line);
+}
+
+.move-frame {
+  fill: none;
+  stroke: var(--board-line-strong);
+}
+
+.move-piece {
+  fill: var(--board-accent);
+}
+
+.move-dot {
+  fill: var(--board-accent);
+  opacity: 0.55;
+}
+
+.service-move {
+  margin: 0 0 24px;
+  color: var(--board-accent);
+  font: 500 13px/1.4 var(--font-code);
+}
+
+.service-num {
+  color: var(--color-ink-soft);
+  font: 500 13px/1 var(--font-code);
+}
+
+.services h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.services p {
+  max-width: 44ch;
+  margin: 12px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 16px;
+}
+
+/* The stack as a board (tool-board.tsx): a rank per group, a square per tool. On wide screens
+   the label takes two columns and each square one, so they sit on the page's column lines. */
+.tool-board {
+  border-bottom: 1px solid var(--board-line-strong);
+}
+
+.tool-rank {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.tool-group {
+  grid-column: 1 / 3;
+  padding: 20px 20px 0 0;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tool-row {
+  display: grid;
+  grid-column: 3 / 9;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-sq {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  aspect-ratio: 1;
+  padding: 10px;
+  background: var(--color-background);
+  text-align: center;
+  transition: background-color 200ms ease;
+}
+
+.tool-sq + .tool-sq {
+  border-left: 1px solid var(--board-line);
+}
+
+.tool-sq-dark {
+  background: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+}
+
+.tool-icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+  color: var(--color-foreground);
+  transition: color 200ms ease;
+}
+
+.tool-sq strong {
+  max-width: 100%;
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-sq:hover .tool-icon {
+    color: var(--board-accent);
+  }
+}
+
+@media (max-width: 960px) {
+  .tool-rank {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-group {
+    grid-column: 1;
+    padding: 16px 0 12px;
+  }
+
+  .tool-row {
+    grid-column: 1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tool-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tool-sq:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .tool-sq:nth-child(n + 4) {
+    border-top: 1px solid var(--board-line);
+  }
+
+  .tool-sq strong {
+    font-size: 14px;
+  }
+}
+
+.skills-title {
+  margin: 72px 0 24px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.skill-group h4 {
+  margin-bottom: 14px;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.skill-group ul,
+.timeline-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-group li {
+  padding: 8px 12px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 999px;
+  /* solid, so the board lines pass behind the chips, not through them */
+  background: var(--color-background);
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ---------- Approach ---------- */
+
+.approach {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principles li {
+  display: grid;
+  gap: 4px;
+  padding: 24px 0;
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.principles li:last-child {
+  border-bottom: 1px solid var(--board-line-strong);
+}
+
+/* Plain step title, with its chess phase as a small label above. */
+.principle-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--board-accent);
+  font: 600 12px/1.6 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.principle-num::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--square-dark);
+  outline: 1px solid var(--board-accent);
+}
+
+.principles h3 {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.principles p {
+  margin: 8px 0 0;
+  color: var(--color-ink-soft);
+}
+
+/* decision path drawing (reused component) */
+.decision-map {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--board-line-strong);
+  background: var(--color-background);
+}
+
+.decision-map-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.decision-route-chosen,
+.decision-route-alternative {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.decision-route-chosen {
+  stroke: var(--board-accent);
+}
+
+.decision-route-alternative {
+  stroke: var(--board-line-strong);
+  stroke-dasharray: 0.03 0.04;
+}
+
+.decision-node {
+  fill: var(--color-background);
+  stroke: var(--color-ink-soft);
+  stroke-width: 2;
+}
+
+.decision-node-active {
+  stroke: var(--board-accent);
+}
+
+.decision-map-label {
+  fill: var(--color-foreground);
+  font-family: var(--font-code);
+  font-size: 13px;
+}
+
+.decision-map-muted {
+  fill: var(--color-ink-soft);
+}
+
+.decision-map-caption {
+  margin-top: 10px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Experience timeline ---------- */
+
+.timeline-wrap {
+  --tl-when: 190px;
+  --tl-rail: 64px;
+  --tl-dot: 14px;
+  --tl-pad: 28px;
+  position: relative;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-when) var(--tl-rail) minmax(0, 1fr);
+  align-items: start;
+  padding-block: var(--tl-pad) 48px;
+}
+
+/* The line: one segment from each dot to the next. */
+.timeline > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--tl-pad) + 6px + var(--tl-dot) / 2);
+  left: calc(var(--tl-when) + var(--tl-rail) / 2 - 1px);
+  width: 2px;
+  height: 100%;
+  background: var(--board-line-strong);
+}
+
+/* Past the last role the line carries on a little and fades out: the game isn't over. */
+.timeline > li:last-child::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--tl-pad) + 6px + var(--tl-dot) / 2);
+  left: calc(var(--tl-when) + var(--tl-rail) / 2 - 1px);
+  width: 2px;
+  height: calc(100% - var(--tl-pad));
+  background: linear-gradient(var(--board-line-strong), transparent);
+}
+
+.timeline-dot {
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  margin-top: 6px;
+  border: 1px solid var(--board-line-strong);
+  background: var(--square-light);
+  transition:
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+
+/* Dots alternate like light and dark squares down a file. */
+.timeline > li:nth-child(even) .timeline-dot {
+  background: var(--square-dark);
+}
+
+.timeline-when {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--color-ink-soft);
+  font: 500 14px/1.5 var(--font-code);
+}
+
+.timeline-body {
+  grid-column: 3;
+  grid-row: 1;
+  max-width: 64ch;
+}
+
+.timeline-body h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.timeline-org {
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+
+.timeline-body > p {
+  margin: 10px 0 0;
+  color: var(--color-ink-soft);
+}
+
+.timeline-highlights {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each highlight starts with a small square, like a move marked on the board. */
+.timeline-highlights li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--color-foreground);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.timeline-highlights li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--board-accent);
+}
+
+.timeline-tech {
+  margin-top: 18px;
+}
+
+.education {
+  display: grid;
+  grid-template-columns: calc(var(--tl-when, 190px) + 64px) minmax(0, 1fr);
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.education h3 {
+  color: var(--color-ink-soft);
+  font: 500 14px/1.5 var(--font-code);
+}
+
+.education ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education li {
+  display: grid;
+  gap: 2px;
+}
+
+.education strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.education li span {
+  color: var(--color-ink-soft);
+}
+
+.education .education-when {
+  font: 500 13px/1.5 var(--font-code);
+}
+
+.timeline-tech li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--board-accent-wash);
+  color: var(--board-accent);
+  font: 500 12px/1 var(--font-code);
+}
+
+/* Live: roles ahead of the marker wait, dimmed. Without JavaScript all show in full. */
+.timeline.is-live .timeline-when,
+.timeline.is-live .timeline-body {
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.timeline.is-live > li:not([data-reached]) :is(.timeline-when, .timeline-body) {
+  opacity: 0.45;
+}
+
+.timeline.is-live > li[data-reached] .timeline-dot {
+  border-color: var(--board-accent);
+  background: var(--board-accent);
+}
+
+/* The filled part of the line, scaled with the scroll (timeline.tsx). */
+.timeline-fill {
+  position: absolute;
+  left: calc(var(--tl-when) + var(--tl-rail) / 2 - 1px);
+  z-index: 1;
+  display: none;
+  width: 2px;
+  background: var(--board-accent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+/* The piece: a pawn that travels down the line with the scroll. */
+.timeline-piece {
+  position: absolute;
+  top: 0;
+  left: calc(var(--tl-when) + var(--tl-rail) / 2);
+  z-index: 2;
+  display: none;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--board-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  box-shadow: 0 0 0 6px var(--board-accent-wash);
+}
+
+.timeline-piece svg {
+  position: absolute;
+  inset: 7px;
+  fill: var(--board-accent);
+}
+
+.timeline-wrap:has(.timeline.is-live) :is(.timeline-fill, .timeline-piece) {
+  display: block;
+}
+
+/* ---------- Work ---------- */
+
+.case {
+  border: 1px solid var(--board-line-strong);
+  border-radius: 6px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.case-head {
+  padding: 32px 32px 28px;
+  border-bottom: 1px solid var(--board-line-strong);
+}
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--color-ink-soft);
+  font: 500 14px/1.4 var(--font-code);
+}
+
+.case-head h3 {
+  max-width: 28ch;
+  font: 500 clamp(26px, 2.8vw, 36px) / 1.2 var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* The case study as a game: opening (problem), middlegame (the chosen move !! and the
+   ruled-out one ?!), endgame (result), with an evaluation bar for the metric. */
+.case-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+}
+
+.case-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-phases > li {
+  padding: 28px 32px 32px;
+}
+
+.case-phases > li + li {
+  border-left: 1px solid var(--board-line-strong);
+}
+
+.case-phases h4 {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.case-phases h4 span {
+  color: var(--board-accent);
+  font: 600 12px/1.3 var(--font-code);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-phases p {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.case-move {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 4px;
+}
+
+.case-phases .case-move + .case-move {
+  margin-top: 14px;
+}
+
+.case-move b {
+  color: var(--board-accent);
+  font: 700 16px/1.6 var(--font-code);
+}
+
+.case-move span {
+  color: var(--color-foreground);
+}
+
+.case-move-dubious b,
+.case-move-dubious span {
+  color: var(--color-ink-soft);
+}
+
+.case-eval {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 28px 32px;
+  border-left: 1px solid var(--board-line-strong);
+  background: var(--board-accent-wash);
+}
+
+/* Like a chess engine bar: the light share is how far the metric moved in your favour. */
+.eval-bar {
+  position: relative;
+  min-height: 200px;
+  border: 1px solid var(--color-foreground);
+  background: var(--color-foreground);
+  overflow: hidden;
+}
+
+.eval-bar span {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--color-background);
+}
+
+.case-eval dl {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  margin: 0;
+}
+
+.case-eval dt {
+  color: var(--color-ink-soft);
+  font: 500 12px/1.3 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-eval dd {
+  margin: 4px 0 0;
+  font: 600 32px/1 var(--font-code);
+  letter-spacing: -0.02em;
+}
+
+.case-metric-after {
+  color: var(--board-accent);
+}
+
+.case-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+}
+
+/* ---------- Blog ---------- */
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  height: 100%;
+  padding: 26px 24px 28px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 6px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-code);
+}
+
+.post strong {
+  font: 500 22px/1.3 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.post-summary {
+  color: var(--color-ink-soft);
+  font-size: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.post:hover {
+    border-color: var(--color-foreground);
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.section-contact .section-head h2 {
+  font-size: clamp(38px, 5vw, 64px);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 500 clamp(20px, 2vw, 26px) / 1.2 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--board-line-strong);
+}
+
+.contact-email:hover {
+  text-decoration-color: currentColor;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-where {
+  margin: 20px 0 0;
+  color: var(--color-ink-soft);
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 6px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 3px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: 400 16px/1.4 var(--font-body);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  border-color: var(--board-accent);
+  outline: 1px solid var(--board-accent);
+  outline-offset: 0;
+}
+
+.contact-form button {
+  justify-self: start;
+}
+
+.form-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding-block: 28px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 18px;
+  min-height: 100svh;
+  padding: 24px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.not-found-code {
+  margin: 0;
+  color: var(--board-accent);
+  font: 600 14px/1 var(--font-code);
+}
+
+.not-found h1 {
+  font-size: clamp(44px, 6vw, 72px);
+}
+
+.not-found p {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Scroll and mouse motion, section by section ---------- */
+
+/* A soft light that follows the mouse over a block of cards (use-pointer-light.ts). */
+.lit-area {
+  position: relative;
+}
+
+.lit-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--board-accent) 13%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.lit-area[data-lit]::after {
+  opacity: 1;
+}
+
+/* What I build with: the pieces are dealt onto their squares, diagonal by diagonal. */
+.reveal-ready .tool-sq > * {
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 650ms var(--ease-out);
+  transition-delay: calc(250ms + var(--deal, 0) * 70ms);
+}
+
+.reveal-ready .section.is-in .tool-sq > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* How I work: the map stays in view while the habits scroll past it. */
+.approach-map {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+
+.principles li {
+  position: relative;
+  padding-left: 18px;
+  transition: opacity 300ms ease;
+}
+
+.principles li::after {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 2px;
+  background: var(--board-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 400ms var(--ease-out);
+}
+
+.principles li[data-on]::after {
+  transform: scaleY(1);
+}
+
+.principles h3 {
+  transition: color 300ms ease;
+}
+
+.principles li[data-on] h3 {
+  color: var(--board-accent);
+}
+
+.approach:has(li[data-on]) .principles li:not([data-on]) {
+  opacity: 0.45;
+}
+
+.decision-map [data-step],
+.decision-mark {
+  transition: opacity 300ms ease;
+}
+
+.decision-map[data-stage="1"] [data-step]:not([data-step~="1"]),
+.decision-map[data-stage="2"] [data-step]:not([data-step~="2"]),
+.decision-map[data-stage="3"] [data-step]:not([data-step~="3"]) {
+  opacity: 0.15;
+}
+
+.decision-mark {
+  fill: var(--board-accent);
+  font: 600 13px/1 var(--font-code);
+  opacity: 0;
+}
+
+.decision-mark-dubious {
+  fill: var(--color-ink-soft);
+}
+
+.decision-map[data-stage="2"] .decision-mark {
+  opacity: 1;
+}
+
+/* Selected work: the eval bar fills as the card scrolls up (case-eval.tsx). */
+.eval-bar span {
+  inset: 0;
+  transform-origin: bottom;
+}
+
+.case-metric-after {
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .eval-bar {
+  border-color: var(--board-line-strong);
+  background: var(--color-background);
+}
+
+.dark .eval-bar span {
+  background: var(--color-foreground);
+}
+
+/* What I can do for you: each piece's moves appear one by one as the section arrives. */
+.move-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reveal-ready .move-dot {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+  transition-delay: calc(450ms + var(--i, 0) * 55ms);
+}
+
+.reveal-ready .section.is-in .move-dot {
+  opacity: 0.55;
+  transform: none;
+}
+
+/* Blog: the cards come in one after another. */
+.reveal-ready .posts > li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.reveal-ready .section.is-in .posts > li {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready .section.is-in .posts > li:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.reveal-ready .section.is-in .posts > li:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+/* Contact: the heading lights up word by word as it is scrolled into reading position. */
+.scroll-word {
+  opacity: clamp(0.16, calc(var(--read, 99) - var(--i, 0)), 1);
+  transition: opacity 150ms linear;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 960px) {
+  .site-nav {
+    display: none;
+  }
+
+  /* One column: the map sits above the habits and stays pinned under the header. */
+  .approach-map {
+    z-index: 2;
+    order: -1;
+    top: calc(var(--header-h) + 8px);
+  }
+
+  .approach-map .decision-map-caption {
+    display: none;
+  }
+
+  .hero-inner,
+  .approach,
+  .contact,
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-visual {
+    justify-self: start;
+    max-width: 520px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .posts,
+  .case-play,
+  .case-phases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-phases > li + li,
+  .case-eval {
+    border-left: 0;
+    border-top: 1px solid var(--board-line-strong);
+  }
+
+  .eval-bar {
+    min-height: 140px;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 600px) {
+  .brand small {
+    display: none;
+  }
+
+  .site-header-inner {
+    gap: 12px;
+  }
+
+  .hero-lede {
+    font-size: 17px;
+  }
+
+  .code-card pre {
+    padding: 16px;
+    font-size: 12.5px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts li,
+  .facts li + li {
+    padding: 22px 12px 22px 0;
+    border-left: 0;
+  }
+
+  .facts li:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--board-line-strong);
+  }
+
+  .facts li:nth-child(n + 3) {
+    border-top: 1px solid var(--board-line-strong);
+  }
+
+  .skills,
+  .services,
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services li:nth-child(even) {
+    border-left: 0;
+  }
+
+  .services li + li {
+    border-top: 1px solid var(--board-line-strong);
+  }
+
+  .door + .door {
+    border-left: 0;
+    border-top: 1px solid var(--board-line-strong);
+  }
+
+  .timeline-wrap {
+    --tl-when: 0px;
+    --tl-rail: 36px;
+  }
+
+  .timeline > li {
+    grid-template-columns: var(--tl-rail) minmax(0, 1fr);
+    row-gap: 6px;
+    padding-bottom: 36px;
+  }
+
+  .timeline-dot {
+    grid-column: 1;
+  }
+
+  .timeline-when {
+    grid-column: 2;
+  }
+
+  .timeline-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .timeline-body h3 {
+    font-size: 19px;
+  }
+
+  .timeline-piece {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+  }
+
+  .timeline-piece svg {
+    inset: 5px;
+  }
+
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .case-head,
+  .case-phases > li,
+  .case-eval {
+    padding-inline: 20px;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+
+  .contact-form button {
+    justify-self: stretch;
+  }
+
+  .contact-email {
+    font-size: 18px;
+  }
+
+  .site-footer a {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tool-sq > *,
+  .move-dot,
+  .posts > li {
+    transition-delay: 0s !important;
+  }
+
+  /* Sections still fade in, without moving. */
+  .reveal-ready .section > .container > * {
+    transform: none;
+    transition: opacity 400ms ease !important;
+  }
+
+  /* Gentler, not zero: the hero still fades in, without movement. */
+  .hero-copy > *,
+  .hero-visual {
+    animation-name: enter-fade;
+  }
+}
