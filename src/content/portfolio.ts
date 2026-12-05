@@ -48,11 +48,9 @@ export const timeline: TimelineEntry[] = [
     detail:
       "Turned designs into pixel-perfect pages, built custom WordPress themes, React and Angular interfaces, and storefront work on Shopify and BigCommerce.",
     highlights: [
-      "Converted UI/UX designs into pixel-perfect, responsive pages",
-      "Built custom WordPress themes and adapted existing ones to each project",
-      "Interactive front-ends in React and Angular",
-      "Storefront customisations on Shopify and BigCommerce to improve the shopping experience",
-      "Kept layouts consistent and working across browsers",
+      "Pixel-perfect, responsive pages from UI/UX designs",
+      "Custom WordPress themes, and existing ones adapted per project",
+      "Storefront customisations on Shopify and BigCommerce",
     ],
     tech: "React · Angular · WordPress · Shopify · BigCommerce",
   },
@@ -64,10 +62,9 @@ export const timeline: TimelineEntry[] = [
     detail:
       "Built and optimised marketing sites and landing pages in Next.js with the marketing team, with clean semantic markup, page speed and technical SEO.",
     highlights: [
-      "Marketing websites and landing pages in Next.js, JavaScript, HTML and SCSS",
-      "Page speed and front-end performance, with strong site structure and technical SEO",
-      "Pixel-perfect, responsive and accessible interfaces from design requirements",
-      "WordPress for site builds and content management; Gulp and Nunjucks for builds and templating",
+      "Marketing sites and landing pages in Next.js and SCSS",
+      "Page speed, site structure and technical SEO",
+      "WordPress for content; Gulp and Nunjucks for builds",
     ],
     tech: "Next.js · JavaScript · SCSS · WordPress · Gulp · Nunjucks",
   },
@@ -79,11 +76,10 @@ export const timeline: TimelineEntry[] = [
     detail:
       "Promoted to SDE-2. Owning web work end to end, and built a PR-review agent that flags likely bugs and scores each pull request’s merge confidence.",
     highlights: [
-      "Built a PR-review agent, wired into our development tools, that flags likely bugs and edge cases before human review",
-      "Each pull request gets a merge confidence score",
+      "Made our blog multilingual with an agent workflow: give it post URLs and it translates each post, checks facts against our branding and uses the marketing team’s own wording, so translations stay on-brand",
       "AI-assisted workflows across page building, code review, releases and project tracking",
     ],
-    tech: "Next.js · Web performance · SEO · AI agents",
+    tech: "Next.js · Web performance · SEO · AI agents · Multilingual",
   },
 ];
 
@@ -102,47 +98,47 @@ export const education = [
 ];
 
 /**
- * Grouped skills, from the LinkedIn profile. `icon` names a logo (tool-logos.ts) or a line
- * icon for practices without one.
+ * Grouped skills: the tools Kautuk uses now (Angular dropped as long unused). `icon` names a logo in
+ * tool-logos.ts.
  */
 export type Tool = { name: string; icon: string };
 
 export const stack: { group: string; items: Tool[] }[] = [
   {
-    group: "Frameworks",
+    group: "Core web",
+    items: [
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+      { name: "SCSS", icon: "sass" },
+      { name: "JavaScript", icon: "javascript" },
+    ],
+  },
+  {
+    group: "Frameworks and libraries",
     items: [
       { name: "Next.js", icon: "nextjs" },
       { name: "React", icon: "react" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "Angular", icon: "angular" },
+      { name: "jQuery", icon: "jquery" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Bootstrap", icon: "bootstrap" },
     ],
   },
   {
     group: "CMS and commerce",
     items: [
       { name: "WordPress", icon: "wordpress" },
-      { name: "Shopify", icon: "shopify" },
       { name: "WooCommerce", icon: "woocommerce" },
+      { name: "Shopify", icon: "shopify" },
       { name: "BigCommerce", icon: "bigcommerce" },
     ],
   },
   {
-    group: "Styling and build",
+    group: "Tools and workflow",
     items: [
-      { name: "HTML", icon: "html" },
-      { name: "SCSS", icon: "sass" },
-      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
       { name: "Gulp", icon: "gulp" },
       { name: "Nunjucks", icon: "nunjucks" },
-    ],
-  },
-  {
-    group: "Quality",
-    items: [
-      { name: "Page speed", icon: "speed" },
-      { name: "Technical SEO", icon: "seo" },
-      { name: "Accessibility", icon: "a11y" },
-      { name: "AI-assisted review", icon: "ai" },
     ],
   },
 ];
@@ -156,35 +152,59 @@ export type CaseStudy = {
   title: string;
   problem: string;
   chosen: string;
-  ruledOut: string;
+  /** The option turned down. Leave it out rather than invent one. */
+  ruledOut?: string;
   result: string;
-  metric: { label: string; before: string; after: string; share: number; note: string };
+  /** Live sites, linked under the result. */
+  links?: { label: string; url: string }[];
+  /** A before/after number, only when there is a real one. */
+  /** An empty label prints plain "Before" and "After". */
+  metric?: { label: string; before: string; after: string; share: number; note: string };
 };
 
 /** Replace with real projects. While `sample` is true the card carries a visible SAMPLE tag. */
 export const caseStudies: CaseStudy[] = [
   {
-    sample: true,
-    client: "Direct-to-consumer apparel store",
-    role: "Lead front-end",
-    stack: "Shopify · Next.js",
-    year: "—",
-    title: "Taking a slow Shopify storefront headless without moving the catalogue.",
+    sample: false,
+    client: "SaaS Labs, in-house",
+    role: "SDE-2 · Web",
+    stack: "AI agent workflow",
+    year: "2026",
+    title: "Making our blog multilingual without losing the brand voice.",
     problem:
-      "Product pages took about six seconds to become usable on mid-range phones, and mobile conversion trailed desktop.",
+      "The blog was in English only, and a translation has to read like the marketing team wrote it, with the brand facts right.",
     chosen:
-      "Rebuild only the storefront in Next.js on Shopify’s Storefront API, cached at the edge.",
-    ruledOut:
-      "Migrate to a new platform. Turned down: too much risk for the catalogue and staff workflows.",
-    result:
-      "Shipped in phases behind a feature flag, with the theme kept as a fallback until the numbers held.",
+      "An agent workflow: give it post URLs and it translates each post, checks facts against our branding and uses the marketing team’s own wording as its base.",
+    result: "Live for a month, and every day the blog gets new clicks and visits from new regions.",
+    // No traffic figures on purpose: the panel shows the change in words.
     metric: {
-      label: "LCP",
-      before: "6.1s",
-      after: "1.8s",
-      share: 0.78,
-      note: "Sample figures. Real case studies replace this one.",
+      label: "Reach",
+      before: "English readers",
+      after: "New regions daily",
+      share: 0.85,
+      note: "",
     },
+  },
+  {
+    sample: false,
+    client: "Freelance clients",
+    role: "Freelance",
+    stack: "WordPress · WooCommerce · Custom themes",
+    year: "—",
+    title: "Stores and sites for small businesses, built on WordPress.",
+    problem:
+      "Five clients each needed a site: a store for custom handcrafted sneakers, a store for menstrual cups, a directory of doctors and hospitals in Sagar, an astrologer’s official site, and Invitationwale.",
+    chosen:
+      "Custom WordPress themes for each: the two stores with WooCommerce (product pages, cart, checkout and customer accounts), Dvakhana as a directory of doctors and hospitals, and the official site for Astro Chetan Joshi.",
+    result: "Five client sites, built as freelance work.",
+    links: [
+      { label: "Threadune", url: "https://www.threadune.com/" },
+      { label: "Auleaves", url: "https://auleaves.com/" },
+      { label: "Dvakhana", url: "https://dvakhana.com/" },
+      { label: "Astro Chetan Joshi", url: "https://www.astrochetanjoshi.com/" },
+      // Serves over http only.
+      { label: "Invitationwale", url: "http://invitationwale.com/" },
+    ],
   },
 ];
 
@@ -250,33 +270,45 @@ export const facts = [
 
 /** Each service with the chess piece whose move fits it. */
 export const services: {
-  piece: "pawn" | "rook" | "knight" | "queen";
+  piece: "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
   move: string;
   title: string;
   text: string;
 }[] = [
   {
+    piece: "queen",
+    move: "Queen · covers every direction",
+    title: "AI workflows and automations",
+    text: "AI tools that automate the repetitive work and personalise content, across page building, code review, releases and project tracking.",
+  },
+  {
     piece: "pawn",
     move: "Pawn · steady, page by page",
     title: "Marketing sites and landing pages",
-    text: "Fast Next.js or WordPress pages your marketing team can update without a developer.",
+    text: "Fast Next.js pages or custom WordPress themes, built so your marketing team can update them without a developer.",
   },
   {
     piece: "rook",
     move: "Rook · straight to checkout",
     title: "Online stores",
-    text: "Shopify, WooCommerce and BigCommerce storefronts, from theme work to checkout fixes.",
+    text: "Shopify, WooCommerce and BigCommerce storefronts, from custom themes to checkout fixes.",
   },
   {
     piece: "knight",
     move: "Knight · jumps the queue",
-    title: "Speed and technical SEO",
-    text: "Core Web Vitals, clean semantic markup and site structure that search engines read well.",
+    title: "Pixel-perfect, fast and SEO-ready pages",
+    text: "Built from your design: mobile-first, accessible and checked across browsers, with strong Core Web Vitals, clean semantic markup and a site structure search engines read well.",
   },
   {
-    piece: "queen",
-    move: "Queen · covers every direction",
+    piece: "bishop",
+    move: "Bishop · precise on the diagonal",
     title: "Product front-ends",
     text: "React and Next.js interfaces for teams who need a feature owned from first question to handoff.",
+  },
+  {
+    piece: "king",
+    move: "King · castles to safety",
+    title: "Hosting and migrations",
+    text: "Moving a site between hosts without drama, including DNS, SSL and server set-up on cPanel, WP Engine, GoDaddy and Hostinger.",
   },
 ];

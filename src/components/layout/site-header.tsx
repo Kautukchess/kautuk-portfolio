@@ -1,4 +1,5 @@
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { SectionTracker } from "@/components/layout/section-tracker";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { profile, sections } from "@/content/portfolio";
 
@@ -33,6 +34,7 @@ export function SiteHeader() {
         </a>
         <MobileMenu links={links} cta={cta} />
       </div>
+      <SectionTracker />
     </header>
   );
 }

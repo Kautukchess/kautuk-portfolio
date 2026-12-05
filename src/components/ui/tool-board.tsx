@@ -6,57 +6,17 @@ import { TOOL_LOGOS, type ToolLogo } from "@/components/ui/tool-logos";
 import type { Tool } from "@/content/portfolio";
 import { usePointerLight } from "@/hooks/use-pointer-light";
 
-/** Line icons for practices that have no logo, on the same 24 × 24 grid. */
-const LINE_ICONS: Record<string, React.ReactNode> = {
-  speed: (
-    <>
-      <path d="M4 17a8 8 0 1 1 16 0" />
-      <path d="M12 17l4.5-5.5" />
-    </>
-  ),
-  seo: (
-    <>
-      <circle cx="10.5" cy="10.5" r="6" />
-      <path d="M15 15l5 5" />
-    </>
-  ),
-  a11y: (
-    <>
-      <circle cx="12" cy="4.6" r="1.6" />
-      <path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6" />
-    </>
-  ),
-  ai: (
-    <>
-      <path d="M11 3.5l1.8 5.2L18 10.5l-5.2 1.8L11 17.5l-1.8-5.2L4 10.5l5.2-1.8z" />
-      <path d="M18.5 15.5v5M16 18h5" />
-    </>
-  ),
-};
-
 function ToolIcon({ icon }: { icon: string }) {
-  if (icon in TOOL_LOGOS) {
-    return (
-      <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d={TOOL_LOGOS[icon as ToolLogo]} fill="currentColor" />
-      </svg>
-    );
-  }
+  if (!(icon in TOOL_LOGOS)) return null;
   return (
-    <svg
-      className="tool-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {LINE_ICONS[icon]}
+    <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={TOOL_LOGOS[icon as ToolLogo]} fill="currentColor" />
     </svg>
   );
 }
+
+/** Squares in a rank on wide screens: the six columns right of the label. */
+const RANK = 6;
 
 /**
  * The stack as a board: one rank per group, each tool on its own square, squares alternating
@@ -84,6 +44,17 @@ export function ToolBoard({ groups }: { groups: { group: string; items: Tool[] }
                 <strong>{t.name}</strong>
               </li>
             ))}
+            {/* Empty squares finish the rank, so every row is a full stretch of board. */}
+            {Array.from({ length: Math.max(0, RANK - g.items.length) }, (_, i) => {
+              const c = g.items.length + i;
+              return (
+                <li
+                  key={`empty-${c}`}
+                  aria-hidden="true"
+                  className={`tool-sq tool-sq-empty${(r + c) % 2 === 0 ? " tool-sq-dark" : ""}`}
+                />
+              );
+            })}
           </ul>
         </section>
       ))}

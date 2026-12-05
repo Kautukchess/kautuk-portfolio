@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 
-import { PageLine } from "@/components/layout/page-line";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Approach } from "@/components/sections/approach";
@@ -35,7 +34,6 @@ export function PortfolioPage({ focus }: { focus?: SectionId }) {
       </a>
       <SiteHeader />
       <main id="main">
-        <PageLine />
         <Hero />
         <Experience />
         <Skills />

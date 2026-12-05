@@ -32,3 +32,6 @@ next-env.d.ts
 
 # Screenshots of other people's sites, kept locally only
 docs/research/
+
+# Design option previews
+line-options/

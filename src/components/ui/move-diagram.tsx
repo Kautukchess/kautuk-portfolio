@@ -5,7 +5,7 @@
  * says the same).
  */
 
-export type Piece = "pawn" | "rook" | "knight" | "queen";
+export type Piece = "pawn" | "rook" | "knight" | "bishop" | "queen" | "king";
 
 const SIZE = 5;
 const CELL = 12;
@@ -45,6 +45,19 @@ const MOVES: Record<Piece, { at: [number, number]; to: [number, number][] }> = {
       [3, 4],
     ],
   },
+  bishop: {
+    at: [2, 2],
+    to: [
+      [1, 1],
+      [0, 0],
+      [3, 1],
+      [4, 0],
+      [3, 3],
+      [4, 4],
+      [1, 3],
+      [0, 4],
+    ],
+  },
   queen: {
     at: [2, 2],
     to: [
@@ -64,6 +77,19 @@ const MOVES: Record<Piece, { at: [number, number]; to: [number, number][] }> = {
       [3, 1],
       [1, 3],
       [0, 4],
+    ],
+  },
+  king: {
+    at: [2, 2],
+    to: [
+      [2, 1],
+      [3, 1],
+      [3, 2],
+      [3, 3],
+      [2, 3],
+      [1, 3],
+      [1, 2],
+      [1, 1],
     ],
   },
 };

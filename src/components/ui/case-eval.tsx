@@ -42,21 +42,21 @@ export function CaseEval({ metric, sample }: { metric: Metric; sample: boolean }
   );
 
   return (
-    <div className="case-eval" ref={ref}>
+    <div className={`case-eval${from && to ? "" : " case-eval-words"}`} ref={ref}>
       <div
         className="eval-bar"
         role="img"
-        aria-label={`${metric.label} went from ${metric.before} to ${metric.after}${sample ? " (sample figures)" : ""}`}
+        aria-label={`${metric.label || "It"} went from ${metric.before} to ${metric.after}${sample ? " (sample figures)" : ""}`}
       >
         <span ref={barRef} style={{ transform: `scaleY(${metric.share})` }} />
       </div>
       <dl>
         <div>
-          <dt>{metric.label} before</dt>
+          <dt>{metric.label ? `${metric.label} before` : "Before"}</dt>
           <dd>{metric.before}</dd>
         </div>
         <div>
-          <dt>{metric.label} after</dt>
+          <dt>{metric.label ? `${metric.label} after` : "After"}</dt>
           <dd className="case-metric-after" ref={valueRef}>
             {metric.after}
           </dd>

@@ -384,6 +384,19 @@ em {
   transition: color 0.2s var(--ease-out);
 }
 
+/* The section being read: its nav link in full ink with an accent rule under it. */
+.site-nav a[aria-current] {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--board-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.menu-panel li a[aria-current] {
+  color: var(--board-accent);
+}
+
 .site-nav a:hover {
   color: var(--color-foreground);
 }
@@ -421,7 +434,6 @@ em {
   width: 15px;
   height: 20px;
 }
-
 
 /* Tablet and phone menu: a two-line button that turns into a cross, and a panel under the header. */
 .mobile-menu {
@@ -523,6 +535,7 @@ em {
 :root {
   --page-max: 1200px;
   --page-pad: clamp(20px, 4vw, 48px);
+  --cell-pad: clamp(14px, 2vw, 24px);
 }
 
 .site {
@@ -536,72 +549,78 @@ main {
   position: relative;
 }
 
+/* The frame sits one cell gutter outside the content edges, so the content keeps its full
+   width and its text never touches a line. */
 main::before {
   content: "";
   position: absolute;
-  inset: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+  inset: 0 calc(max(var(--page-pad), calc((100% - var(--page-max)) / 2)) - var(--cell-pad));
   border-inline: 1px solid var(--board-line);
-  /* one 1px line at the left of each eighth; sized tiles avoid sub-pixel lines vanishing */
-  background: linear-gradient(to right, var(--board-line) 1px, transparent 1px) 0 0 / 12.5% 100%;
+  pointer-events: none;
+}
+
+/* The eight board columns, drawn only where there is a board: the hero and the tool board.
+   One 1px line at the left of each eighth; sized tiles avoid sub-pixel lines vanishing. */
+.hero::before,
+.tool-board {
+  background-image: linear-gradient(to right, var(--board-line) 1px, transparent 1px);
+  background-size: 12.5% 100%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(max(var(--page-pad), calc((100% - var(--page-max)) / 2)) - var(--cell-pad));
+  pointer-events: none;
+}
+
+/* Boxes that span the content (the stats strip, the tool board) reach out to the frame, so they
+   close on it. */
+.facts,
+.tool-board {
+  margin-inline: calc(-1 * var(--cell-pad));
+}
+
+/* Full-bleed strips: the stats and each tool rank keep their cells on the columns, but their
+   rules run on to the screen edges, so there is no gutter beside them. Each rule is drawn once,
+   here, so the translucent line keeps one shade end to end. */
+.facts,
+.tool-rank {
+  position: relative;
+}
+
+.facts::before,
+.tool-rank::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  border-top: 1px solid var(--board-line-strong);
+  pointer-events: none;
+}
+
+/* The stats strip needs no bottom rule: the next section opens with its own, edge to edge. */
+.tool-rank:last-child::before {
+  border-bottom: 1px solid var(--board-line-strong);
+}
+
+/* The frame carries on through both strips, so its side lines run unbroken down the page; in
+   the strips it takes the shade of their own rules, so each box reads closed. */
+.tool-board {
+  position: relative;
+}
+
+.facts::after,
+.tool-board::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-inline: 1px solid var(--board-line-strong);
   pointer-events: none;
 }
 
 main > * {
   position: relative;
-}
-
-/* The line of moves down the left margin (page-line.tsx), outside the content so it never
-   crosses text: drawn in accent as you scroll, a dot per section, dashed ruled-out branches. */
-main > .page-line {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.page-line svg {
-  display: block;
-}
-
-.page-line path {
-  fill: none;
-  stroke-width: 1.5;
-}
-
-.page-line-base {
-  stroke: var(--board-line-strong);
-}
-
-.page-line-chosen {
-  stroke: var(--board-accent);
-  stroke-width: 2;
-}
-
-.page-line-ruled {
-  stroke: var(--color-ink-soft);
-  stroke-dasharray: 3 5;
-  opacity: 0.45;
-}
-
-.page-line-dot {
-  fill: var(--color-background);
-  stroke: var(--board-line-strong);
-  stroke-width: 1.5;
-  transition:
-    fill 200ms var(--ease-out),
-    stroke 200ms var(--ease-out);
-}
-
-.page-line-dot[data-on] {
-  fill: var(--board-accent);
-  stroke: var(--board-accent);
-}
-
-.page-line-stop {
-  fill: var(--color-background);
-  stroke: var(--color-ink-soft);
-  stroke-width: 1;
-  opacity: 0.5;
 }
 
 .container {
@@ -690,7 +709,7 @@ html {
   position: absolute;
   top: 0;
   bottom: 0;
-  inset-inline: max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+  inset-inline: calc(max(var(--page-pad), calc((100% - var(--page-max)) / 2)) - var(--cell-pad));
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   align-content: start;
@@ -929,19 +948,25 @@ html {
   color: var(--board-accent);
 }
 
+/* An opaque strip, so the hero columns stop at its top edge; its own dividers fall on every
+   second column line. */
 .facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: clamp(48px, 7vw, 88px) 0 0;
+  margin-top: clamp(48px, 7vw, 88px);
+  margin-bottom: 0;
   padding: 0;
-  border-block: 1px solid var(--board-line-strong);
+  background: var(--color-background);
+  /* Its ground runs on to the screen edges with its rules (see the full-bleed strips above). */
+  box-shadow: 0 0 0 100vmax var(--color-background);
+  clip-path: inset(0 -100vmax);
   list-style: none;
 }
 
 .facts li {
   display: grid;
   gap: 6px;
-  padding: 28px 24px 28px 0;
+  padding: 28px 24px 28px var(--cell-pad);
 }
 
 .facts li + li {
@@ -1025,6 +1050,27 @@ html {
   transition-delay: 270ms;
 }
 
+/* The tool board keeps its lines still, so they always meet the page frame; only what sits in
+   the squares and the rank labels comes in. */
+.reveal-ready .section > .container > .tool-board {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.reveal-ready .tool-group {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+.reveal-ready .section.is-in .tool-group {
+  opacity: 1;
+  transform: none;
+}
+
 .section {
   padding-block: clamp(80px, 10vw, 128px);
   border-top: 1px solid var(--board-line-strong);
@@ -1062,9 +1108,10 @@ main > .section:nth-of-type(even) {
 
 /* Services as a 2 × 2 patch of board squares: alternating light and dark cells, one line icon
    each, in the same stroke as the page line. */
+/* Six cards in two rows of three; two columns on tablets, one on phones. */
 .services {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   border: 1px solid var(--board-line-strong);
@@ -1072,16 +1119,16 @@ main > .section:nth-of-type(even) {
 }
 
 .services li {
-  padding: clamp(28px, 3.4vw, 44px);
+  padding: clamp(24px, 2.4vw, 32px);
   background: var(--color-background);
   transition: background-color 200ms ease;
 }
 
-.services li:nth-child(even) {
+.services li:not(:nth-child(3n + 1)) {
   border-left: 1px solid var(--board-line-strong);
 }
 
-.services li:nth-child(n + 3) {
+.services li:nth-child(n + 4) {
   border-top: 1px solid var(--board-line-strong);
 }
 
@@ -1089,13 +1136,13 @@ main > .section:nth-of-type(even) {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 /* How the card's piece moves, on a 5 x 5 corner of the board. */
 .move-diagram {
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
 }
 
 .move-sq-dark {
@@ -1128,7 +1175,7 @@ main > .section:nth-of-type(even) {
 }
 
 .services h3 {
-  font-size: clamp(20px, 1.8vw, 24px);
+  font-size: clamp(19px, 1.5vw, 21px);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -1144,18 +1191,21 @@ main > .section:nth-of-type(even) {
 /* The stack as a board (tool-board.tsx): a rank per group, a square per tool. On wide screens
    the label takes two columns and each square one, so they sit on the page's column lines. */
 .tool-board {
-  border-bottom: 1px solid var(--board-line-strong);
+  background-color: var(--color-background);
 }
 
 .tool-rank {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  border-top: 1px solid var(--board-line-strong);
 }
 
+/* The label cell covers the column line behind it and closes with a firmer rule, so the label
+   reads as its own column and no line runs through its text. */
 .tool-group {
   grid-column: 1 / 3;
-  padding: 20px 20px 0 0;
+  padding: 20px 20px 0 var(--cell-pad);
+  background: var(--color-background);
+  border-right: 1px solid var(--board-line-strong);
   color: var(--color-ink-soft);
   font: 500 13px/1.4 var(--font-code);
   letter-spacing: 0.06em;
@@ -1214,18 +1264,46 @@ main > .section:nth-of-type(even) {
 }
 
 @media (max-width: 960px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services li:nth-child(n) {
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .services li:nth-child(even) {
+    border-left: 1px solid var(--board-line-strong);
+  }
+
+  .services li:nth-child(n + 3) {
+    border-top: 1px solid var(--board-line-strong);
+  }
+
   .tool-rank {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Ranks wrap here, so the squares no longer sit on the eight columns. */
+  .tool-board {
+    background-image: none;
+  }
+
   .tool-group {
     grid-column: 1;
-    padding: 16px 0 12px;
+    padding: 16px var(--cell-pad) 12px;
+    border-right: 0;
   }
 
   .tool-row {
     grid-column: 1;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* Rows wrap here, so filler squares would start half-empty lines of their own. */
+  .tool-sq-empty {
+    display: none;
   }
 }
 
@@ -1242,8 +1320,13 @@ main > .section:nth-of-type(even) {
     border-top: 1px solid var(--board-line);
   }
 
+  .tool-sq {
+    padding: 6px;
+  }
+
   .tool-sq strong {
-    font-size: 14px;
+    font-size: 13px;
+    overflow-wrap: normal;
   }
 }
 
@@ -1289,11 +1372,13 @@ main > .section:nth-of-type(even) {
 
 /* ---------- Approach ---------- */
 
+/* Three habits beside a route that runs the full height of the list (approach.tsx): a piece level
+   with each habit, the line drawing down with the reading line. */
 .approach {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px;
-  align-items: start;
+  gap: 56px;
+  align-items: stretch;
 }
 
 .principles {
@@ -1303,17 +1388,38 @@ main > .section:nth-of-type(even) {
 }
 
 .principles li {
+  position: relative;
   display: grid;
   gap: 4px;
-  padding: 24px 0;
+  padding: 28px 0 28px 20px;
   border-top: 1px solid var(--board-line-strong);
+  transition: opacity 400ms ease;
 }
 
 .principles li:last-child {
   border-bottom: 1px solid var(--board-line-strong);
 }
 
-/* Plain step title, with its chess phase as a small label above. */
+/* The habit in hand gets a thin accent rule that grows down its left edge. */
+.principles li::after {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 2px;
+  background: var(--board-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--ease-out);
+}
+
+.principles li[data-on]::after {
+  transform: scaleY(1);
+}
+
+.approach[data-current] .principles li:not([data-on]) {
+  opacity: 0.55;
+}
+
 .principle-num {
   display: inline-flex;
   align-items: center;
@@ -1328,6 +1434,7 @@ main > .section:nth-of-type(even) {
   content: "";
   width: 10px;
   height: 10px;
+  border-radius: 2px;
   background: var(--square-dark);
   outline: 1px solid var(--board-accent);
 }
@@ -1338,8 +1445,199 @@ main > .section:nth-of-type(even) {
 }
 
 .principles p {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--color-ink-soft);
+}
+
+/* Pinned (approach.tsx decides when it fits): after the heading scrolls away, the steps and the
+   route hold under the header while the line draws from pawn to king, then the page moves on. */
+.section:has(> .container > .approach.is-live) {
+  height: 260svh;
+}
+
+.section:has(> .container > .approach.is-live) > .container {
+  height: 100%;
+}
+
+.approach.is-live {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+/* The route column: as tall as the habits, a soft card behind the line. */
+.route-map {
+  position: relative;
+  min-height: 100%;
+  border: 1px solid var(--board-line);
+  border-radius: 14px;
+  background: linear-gradient(var(--color-background), transparent 85%);
+}
+
+.route-drawing {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.route-guide {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 6;
+}
+
+/* The main line follows the scroll directly (its offset is set per frame); the short ease only
+   smooths wheel steps. */
+.route-line {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 160ms linear;
+}
+
+/* The ruled-out route is never drawn in: its dotted line only darkens once the knight is
+   reached, then steps back at the king. */
+.route-guide-alt {
+  transition: stroke 500ms ease;
+}
+
+.route-badge {
+  fill: var(--color-background);
+  stroke: var(--board-line-strong);
+  stroke-width: 1.5;
+  transition:
+    fill 450ms ease,
+    stroke 450ms ease;
+}
+
+.route-piece {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 450ms ease;
+}
+
+.route-label {
+  fill: var(--color-ink-soft);
+  font: 500 15px/1 var(--font-code);
+  transition: fill 450ms ease;
+}
+
+.route-mark {
+  fill: var(--board-accent);
+  font: 700 16px/1 var(--font-code);
+  opacity: 0;
+  transition: opacity 400ms ease 500ms;
+}
+
+.route-mark-alt {
+  fill: var(--color-ink-soft);
+}
+
+.route-cross {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 400ms ease 600ms;
+}
+
+.route-halo {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A piece lights when the line reaches it. */
+.route-map:is([data-reached="1"], [data-reached="2"], [data-reached="3"])
+  [data-stop="1"]
+  .route-badge,
+.route-map:is([data-reached="2"], [data-reached="3"]) [data-stop="2"] .route-badge,
+.route-map[data-reached="3"] [data-stop="3"] .route-badge {
+  fill: var(--board-accent);
+  stroke: var(--board-accent);
+}
+
+.route-map:is([data-reached="1"], [data-reached="2"], [data-reached="3"])
+  [data-stop="1"]
+  .route-piece,
+.route-map:is([data-reached="2"], [data-reached="3"]) [data-stop="2"] .route-piece,
+.route-map[data-reached="3"] [data-stop="3"] .route-piece {
+  stroke: var(--color-background);
+}
+
+.route-map:is([data-reached="1"], [data-reached="2"], [data-reached="3"])
+  [data-stop="1"]
+  .route-label,
+.route-map:is([data-reached="2"], [data-reached="3"])
+  :is([data-stop="2"] .route-label, .route-label-alt),
+.route-map[data-reached="3"] [data-stop="3"] .route-label {
+  fill: var(--color-foreground);
+}
+
+/* At the knight the ruled-out route is marked and crossed off. */
+.route-map[data-reached="2"] .route-guide-alt {
+  stroke: var(--color-ink-soft);
+}
+
+.route-map:is([data-reached="2"], [data-reached="3"]) :is(.route-mark, .route-cross) {
+  opacity: 1;
+}
+
+/* At the king the game is won: the king settles with one soft ring. */
+
+.route-map[data-reached="3"] .route-halo {
+  animation: route-halo 1100ms var(--ease-out) 200ms both;
+}
+
+@keyframes route-halo {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* Tablets and phones: the route becomes a slim rail of pieces down the left of the habits. */
+@media (max-width: 960px) {
+  .approach {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .route-map {
+    order: -1;
+    border: 0;
+    background: none;
+  }
+
+  .principles li {
+    padding-left: 0;
+  }
+
+  .principles li::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-map[data-reached="3"] .route-halo {
+    animation: none;
+  }
 }
 
 /* decision path drawing (reused component) */
@@ -1638,6 +1936,29 @@ main > .section:nth-of-type(even) {
   overflow: hidden;
 }
 
+/* Cases stack as separate cards, never sharing a border. */
+.case + .case {
+  margin-top: 24px;
+}
+
+/* Live sites under a case's result. */
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-links a {
+  color: var(--board-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 .case-head {
   padding: 32px 32px 28px;
   border-bottom: 1px solid var(--board-line-strong);
@@ -1664,6 +1985,11 @@ main > .section:nth-of-type(even) {
 .case-play {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
+}
+
+/* No real number to show: the phases take the full width. */
+.case-play-plain {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .case-phases {
@@ -1768,6 +2094,13 @@ main > .section:nth-of-type(even) {
   margin: 4px 0 0;
   font: 600 32px/1 var(--font-code);
   letter-spacing: -0.02em;
+}
+
+/* Words instead of figures (no numbers to disclose): smaller, so they fit the panel. */
+.case-eval-words dd {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .case-metric-after {
@@ -2012,70 +2345,6 @@ main > .section:nth-of-type(even) {
   transform: none;
 }
 
-/* How I work: the map stays in view while the habits scroll past it. */
-.approach-map {
-  position: sticky;
-  top: calc(var(--header-h) + 32px);
-}
-
-.principles li {
-  position: relative;
-  padding-left: 18px;
-  transition: opacity 300ms ease;
-}
-
-.principles li::after {
-  content: "";
-  position: absolute;
-  inset: -1px auto -1px -1px;
-  width: 2px;
-  background: var(--board-accent);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 400ms var(--ease-out);
-}
-
-.principles li[data-on]::after {
-  transform: scaleY(1);
-}
-
-.principles h3 {
-  transition: color 300ms ease;
-}
-
-.principles li[data-on] h3 {
-  color: var(--board-accent);
-}
-
-.approach:has(li[data-on]) .principles li:not([data-on]) {
-  opacity: 0.45;
-}
-
-.decision-map [data-step],
-.decision-mark {
-  transition: opacity 300ms ease;
-}
-
-.decision-map[data-stage="1"] [data-step]:not([data-step~="1"]),
-.decision-map[data-stage="2"] [data-step]:not([data-step~="2"]),
-.decision-map[data-stage="3"] [data-step]:not([data-step~="3"]) {
-  opacity: 0.15;
-}
-
-.decision-mark {
-  fill: var(--board-accent);
-  font: 600 13px/1 var(--font-code);
-  opacity: 0;
-}
-
-.decision-mark-dubious {
-  fill: var(--color-ink-soft);
-}
-
-.decision-map[data-stage="2"] .decision-mark {
-  opacity: 1;
-}
-
 /* Selected work: the eval bar fills as the card scrolls up (case-eval.tsx). */
 .eval-bar span {
   inset: 0;
@@ -2163,19 +2432,7 @@ main > .section:nth-of-type(even) {
     white-space: nowrap;
   }
 
-  /* One column: the map sits above the habits and stays pinned under the header. */
-  .approach-map {
-    z-index: 2;
-    order: -1;
-    top: calc(var(--header-h) + 8px);
-  }
-
-  .approach-map .decision-map-caption {
-    display: none;
-  }
-
   .hero-inner,
-  .approach,
   .contact,
   .section-head {
     grid-template-columns: minmax(0, 1fr);
@@ -2233,7 +2490,7 @@ main > .section:nth-of-type(even) {
 
   .facts li,
   .facts li + li {
-    padding: 22px 12px 22px 0;
+    padding: 22px 12px 22px var(--cell-pad);
     border-left: 0;
   }
 
@@ -2256,7 +2513,7 @@ main > .section:nth-of-type(even) {
     border-left: 0;
   }
 
-  .services li + li {
+  .services li:nth-child(n + 2) {
     border-top: 1px solid var(--board-line-strong);
   }
 

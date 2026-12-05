@@ -8,7 +8,7 @@ export function Work() {
     <Section
       id="work"
       title="Selected work"
-      intro="Each project told like a game: the problem, the move I chose (!!), the one I ruled out (?!), and the result."
+      intro="Each project told like a game: the problem, the move I chose (!!), and the result."
     >
       {caseStudies.map((c, n) => (
         <article className="case" key={c.title} aria-labelledby={`case-${n}`}>
@@ -19,7 +19,7 @@ export function Work() {
             </p>
             <h3 id={`case-${n}`}>{c.title}</h3>
           </div>
-          <div className="case-play">
+          <div className={`case-play${c.metric ? "" : " case-play-plain"}`}>
             <ol className="case-phases">
               <li>
                 <h4>
@@ -35,19 +35,32 @@ export function Work() {
                   <b aria-label="Best move">!!</b>
                   <span>{c.chosen}</span>
                 </p>
-                <p className="case-move case-move-dubious">
-                  <b aria-label="Ruled out">?!</b>
-                  <span>{c.ruledOut}</span>
-                </p>
+                {c.ruledOut ? (
+                  <p className="case-move case-move-dubious">
+                    <b aria-label="Ruled out">?!</b>
+                    <span>{c.ruledOut}</span>
+                  </p>
+                ) : null}
               </li>
               <li>
                 <h4>
                   <span>Endgame</span> Result
                 </h4>
                 <p>{c.result}</p>
+                {c.links?.length ? (
+                  <ul className="case-links">
+                    {c.links.map((l) => (
+                      <li key={l.url}>
+                        <a href={l.url} target="_blank" rel="noopener noreferrer">
+                          {l.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             </ol>
-            <CaseEval metric={c.metric} sample={!!c.sample} />
+            {c.metric ? <CaseEval metric={c.metric} sample={!!c.sample} /> : null}
           </div>
         </article>
       ))}

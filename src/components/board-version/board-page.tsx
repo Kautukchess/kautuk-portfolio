@@ -311,36 +311,47 @@ export function BoardPage({ focus }: { focus?: SectionId }) {
                     <b aria-label="Best move">!!</b>
                     <span>{c.chosen}</span>
                   </p>
-                  <p className="move move-dubious">
-                    <b aria-label="Dubious move">?!</b>
-                    <span>{c.ruledOut}</span>
-                  </p>
+                  {c.ruledOut ? (
+                    <p className="move move-dubious">
+                      <b aria-label="Dubious move">?!</b>
+                      <span>{c.ruledOut}</span>
+                    </p>
+                  ) : null}
                 </section>
                 <section className="phase" aria-label="Endgame">
                   <h4>Endgame</h4>
                   <p>{c.result}</p>
+                  {c.links?.map((l) => (
+                    <p key={l.url}>
+                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label} ↗
+                      </a>
+                    </p>
+                  ))}
                 </section>
               </div>
-              <div className="eval">
-                <div
-                  className="eval-bar"
-                  role="img"
-                  aria-label={`${c.metric.label} went from ${c.metric.before} to ${c.metric.after}${c.sample ? " (sample figures)" : ""}`}
-                >
-                  <span style={{ height: `${c.metric.share * 100}%` }} />
+              {c.metric ? (
+                <div className="eval">
+                  <div
+                    className="eval-bar"
+                    role="img"
+                    aria-label={`${c.metric.label || "It"} went from ${c.metric.before} to ${c.metric.after}${c.sample ? " (sample figures)" : ""}`}
+                  >
+                    <span style={{ height: `${c.metric.share * 100}%` }} />
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>{c.metric.label ? `${c.metric.label} before` : "Before"}</dt>
+                      <dd>{c.metric.before}</dd>
+                    </div>
+                    <div>
+                      <dt>{c.metric.label ? `${c.metric.label} after` : "After"}</dt>
+                      <dd className="eval-after">{c.metric.after}</dd>
+                    </div>
+                  </dl>
+                  {c.sample ? <p className="eval-note">{c.metric.note}</p> : null}
                 </div>
-                <dl>
-                  <div>
-                    <dt>{c.metric.label} before</dt>
-                    <dd>{c.metric.before}</dd>
-                  </div>
-                  <div>
-                    <dt>{c.metric.label} after</dt>
-                    <dd className="eval-after">{c.metric.after}</dd>
-                  </div>
-                </dl>
-                {c.sample ? <p className="eval-note">{c.metric.note}</p> : null}
-              </div>
+              ) : null}
             </article>
           ))}
         </RankSection>
