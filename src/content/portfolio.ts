@@ -270,7 +270,7 @@ export const sections = [
   { id: "approach", nav: "Approach", label: "3. e5 · Approach" },
   { id: "work", nav: "Work", label: "4. e6 · Work" },
   { id: "services", nav: "Services", label: "5. e7 · Services" },
-  // The blog returns (section, nav item and /blog route) once a real post exists; the sample
+  // The blog returns (section and nav item) once a real post exists; the sample
   // posts in blogPosts are kept for it and for the /board version.
   { id: "contact", nav: "Contact", label: "6. e8=Q · Contact" },
 ] as const;

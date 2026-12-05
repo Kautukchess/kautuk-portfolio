@@ -4,13 +4,9 @@ import { describe, expect, it } from "vitest";
 import { PortfolioPage } from "@/components/portfolio-page";
 import { sections } from "@/content/portfolio";
 
-// Each section route: its page module, the title it sets, and the section it opens at.
+// The site's pages: the one-page portfolio and the /board version (plus the 404 page).
 const pages = {
   "/": () => import("@/app/(site)/page"),
-  "/about": () => import("@/app/(site)/about/page"),
-  "/approach": () => import("@/app/(site)/approach/page"),
-  "/work": () => import("@/app/(site)/work/page"),
-  "/contact": () => import("@/app/(site)/contact/page"),
   "/board": () => import("@/app/board/page"),
 };
 

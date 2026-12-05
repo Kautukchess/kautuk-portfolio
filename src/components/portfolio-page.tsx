@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Approach } from "@/components/sections/approach";
@@ -11,22 +9,13 @@ import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
 import { Work } from "@/components/sections/work";
-import type { SectionId } from "@/content/portfolio";
 import { useCaseStack } from "@/hooks/use-case-stack";
 import { useSectionReveal } from "@/hooks/use-section-reveal";
 
-/**
- * The whole portfolio on one page. Each route (/about, /work, ...) renders this same page
- * with `focus` set, so every section has its own URL and metadata but one scroll.
- */
-export function PortfolioPage({ focus }: { focus?: SectionId }) {
+/** The whole portfolio on one page, at `/`; the header links jump to each section's anchor. */
+export function PortfolioPage() {
   useSectionReveal();
   useCaseStack();
-
-  useEffect(() => {
-    if (!focus) return;
-    document.getElementById(focus)?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [focus]);
 
   return (
     <div className="site">

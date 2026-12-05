@@ -4,9 +4,8 @@ Kautuk Jain's portfolio: a Next.js (App Router) site, statically rendered.
 
 ## Structure
 
-- `src/app/` holds routes only. `(site)/` is the main portfolio: `/`, `/about`, `/approach`,
-  `/work`, `/blog` and `/contact` each render the same one-page site opened at their section,
-  with their own title and description. `board/` is the alternative chessboard design (noindex).
+- `src/app/` holds routes only: `(site)/` is the main portfolio, one page at `/` (sections are
+  reached by their `#id` anchors); `not-found.tsx` is the 404 page. `board/` is the alternative chessboard design (noindex).
 - `src/components/layout/` is the page frame (header, footer, theme toggle, page line).
 - `src/components/sections/` has one file per page section, in page order.
 - `src/components/ui/` has the reusable pieces the sections are built from.
@@ -17,7 +16,6 @@ Kautuk Jain's portfolio: a Next.js (App Router) site, statically rendered.
 
 ## Rules
 
-- Keep each section reachable at its own URL with unique metadata.
 - Motion is scroll- or pointer-driven, eases rather than jumps, and respects
   `prefers-reduced-motion`. Pointer effects run only on devices with a fine pointer.
 - Never invent facts: content marked `sample` stays labelled until real content replaces it.

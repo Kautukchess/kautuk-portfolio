@@ -23,7 +23,7 @@ A web engineer who treats delivery like a chess game: understand the position, c
 ## Operating Context
 
 - Visitors arrive from LinkedIn, job applications, referrals, and client outreach, on desktop and mobile.
-- Single scrolling home page holds every section. `/about`, `/approach`, `/work`, `/blog`, `/contact` are Next.js routes with their own titles and metadata that open the same page at that section.
+- Single scrolling home page at `/` holds every section; the header links jump to each section's `#id`. The only other pages are the 404 page and `/board` (the alternative chessboard design).
 
 ## Capabilities and Constraints
 
