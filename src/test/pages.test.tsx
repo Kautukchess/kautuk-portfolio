@@ -10,7 +10,6 @@ const pages = {
   "/about": () => import("@/app/(site)/about/page"),
   "/approach": () => import("@/app/(site)/approach/page"),
   "/work": () => import("@/app/(site)/work/page"),
-  "/blog": () => import("@/app/(site)/blog/page"),
   "/contact": () => import("@/app/(site)/contact/page"),
   "/board": () => import("@/app/board/page"),
 };

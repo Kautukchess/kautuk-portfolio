@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { CaseEval } from "@/components/ui/case-eval";
 import { Section } from "@/components/ui/section";
 import { caseStudies } from "@/content/portfolio";
@@ -11,8 +13,17 @@ export function Work() {
       intro="Each project told like a game: the problem, the move I chose (!!), and the result."
     >
       {caseStudies.map((c, n) => (
-        <article className="case" key={c.title} aria-labelledby={`case-${n}`}>
+        <article
+          className="case"
+          key={c.title}
+          aria-labelledby={`case-${n}`}
+          style={{ "--i": n } as CSSProperties}
+        >
           <div className="case-head">
+            {/* Drifts slower than the page as the card scrolls by (site.css, "Case parallax"). */}
+            <span className="case-num" aria-hidden="true">
+              {String(n + 1).padStart(2, "0")}
+            </span>
             <p className="case-meta">
               {c.sample ? <span className="sample-tag">Sample</span> : null}
               {c.client} · {c.stack}
@@ -49,21 +60,27 @@ export function Work() {
                   <span>Endgame</span> Result
                 </h4>
                 <p>{c.result}</p>
-                {c.links?.length ? (
-                  <ul className="case-links">
-                    {c.links.map((l) => (
-                      <li key={l.url}>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer">
-                          {l.label} <span aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </li>
             </ol>
             {c.metric ? <CaseEval metric={c.metric} sample={!!c.sample} /> : null}
           </div>
+          {/* The live sites get the card's full width: for a client they are the proof. */}
+          {c.links?.length ? (
+            <div className="case-sites">
+              <h4 id={`case-${n}-sites`}>Live sites</h4>
+              <ul aria-labelledby={`case-${n}-sites`}>
+                {c.links.map((l) => (
+                  <li key={l.url}>
+                    <a href={l.url} target="_blank" rel="noopener noreferrer">
+                      {l.label} <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {l.note ? <span>{l.note}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </article>
       ))}
     </Section>

@@ -159,7 +159,8 @@ export type CaseStudy = {
   ruledOut?: string;
   result: string;
   /** Live sites, linked under the result. */
-  links?: { label: string; url: string }[];
+  /** Live sites, each with a few words on what it is. */
+  links?: { label: string; url: string; note?: string }[];
   /** A before/after number, only when there is a real one. */
   /** An empty label prints plain "Before" and "After". */
   metric?: { label: string; before: string; after: string; share: number; note: string };
@@ -201,12 +202,20 @@ export const caseStudies: CaseStudy[] = [
       "Custom WordPress themes for each: the two stores with WooCommerce (product pages, cart, checkout and customer accounts), Dvakhana as a directory of doctors and hospitals, and the official site for Astro Chetan Joshi.",
     result: "Five client sites, built as freelance work.",
     links: [
-      { label: "Threadune", url: "https://www.threadune.com/" },
-      { label: "Auleaves", url: "https://auleaves.com/" },
-      { label: "Dvakhana", url: "https://dvakhana.com/" },
-      { label: "Astro Chetan Joshi", url: "https://www.astrochetanjoshi.com/" },
+      { label: "Threadune", url: "https://www.threadune.com/", note: "WooCommerce store" },
+      { label: "Auleaves", url: "https://auleaves.com/", note: "WooCommerce store" },
+      {
+        label: "Dvakhana",
+        url: "https://dvakhana.com/",
+        note: "Directory of doctors and hospitals in Sagar",
+      },
+      {
+        label: "Astro Chetan Joshi",
+        url: "https://www.astrochetanjoshi.com/",
+        note: "An astrologer’s official site",
+      },
       // Serves over http only.
-      { label: "Invitationwale", url: "http://invitationwale.com/" },
+      { label: "Invitationwale", url: "http://invitationwale.com/", note: "Client site" },
     ],
   },
 ];
@@ -257,7 +266,8 @@ export const sections = [
   { id: "approach", nav: "Approach" },
   { id: "work", nav: "Work" },
   { id: "services", nav: "Services" },
-  { id: "blog", nav: "Blog" },
+  // The blog returns (section, nav item and /blog route) once a real post exists; the sample
+  // posts in blogPosts are kept for it and for the /board version.
   { id: "contact", nav: "Contact" },
 ] as const;
 

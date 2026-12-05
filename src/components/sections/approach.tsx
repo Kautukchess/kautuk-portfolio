@@ -60,12 +60,6 @@ const STOP_OFFSET = 52;
 
 type Layout = { w: number; h: number; ys: number[] };
 
-/**
- * Large screens with room for the whole section and motion allowed: the section holds in view
- * while the route draws, and lets go once it reaches Ship.
- */
-const PIN_QUERY = "(min-width: 961px) and (prefers-reduced-motion: no-preference)";
-
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
@@ -73,9 +67,8 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  * a knight and a king, one level with each habit. Each piece lights as the line reaches it, and
  * at the knight the dotted ruled-out route is marked and crossed off (it is never drawn in).
  *
- * Pinned (see PIN_QUERY): once the heading has scrolled away, the steps and the route stick under
- * the header and the scroll they hold draws the line from pawn to king; then the page moves on. Otherwise the line's tip follows the reading
- * line as the habits scroll past, and under reduced motion the whole route stands drawn.
+ * The line's tip follows the reading line as the habits scroll past (the page never holds), and
+ * under reduced motion the whole route stands drawn.
  */
 export function Approach() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -83,7 +76,6 @@ export function Approach() {
   const mapRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<SVGPathElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
-  const [live, setLive] = useState(false);
   const [reached, setReached] = useState(0);
   const [pastEnd, setPastEnd] = useState(false);
 
@@ -106,32 +98,11 @@ export function Approach() {
     return () => ro.disconnect();
   }, []);
 
-  // Pin only where the steps and the route fit under the header (the heading scrolls away).
-  useEffect(() => {
-    const box = rootRef.current;
-    if (!box) return;
-    const mq = window.matchMedia(PIN_QUERY);
-    const check = () => {
-      const header =
-        parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64;
-      setLive(mq.matches && box.offsetHeight + header + 48 <= window.innerHeight);
-    };
-    check();
-    mq.addEventListener("change", check);
-    window.addEventListener("resize", check);
-    return () => {
-      mq.removeEventListener("change", check);
-      window.removeEventListener("resize", check);
-    };
-  }, []);
-
   useEffect(() => {
     const root = rootRef.current;
     const list = listRef.current;
     const map = mapRef.current;
-    const head = root?.previousElementSibling as HTMLElement | null;
-    const section = root?.closest("section");
-    if (!layout || !root || !list || !map || !head || !section) return;
+    if (!layout || !root || !list || !map) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const [first = 0, , last = 0] = layout.ys;
     let frame = 0;
@@ -146,24 +117,7 @@ export function Approach() {
       frame = 0;
       if (still.matches) return draw(1, STOPS.length, true);
 
-      if (live) {
-        // Progress through the scroll held while the steps are pinned, with a short pause at
-        // each end. `lead` is where the steps sit below the section's top before they stick.
-        const cs = getComputedStyle(section);
-        const padTop = parseFloat(cs.paddingTop);
-        const headSpace = head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom);
-        const lead = padTop + headSpace;
-        const inner = section.clientHeight - padTop - parseFloat(cs.paddingBottom);
-        const hold = inner - headSpace - root.offsetHeight;
-        const stick = parseFloat(getComputedStyle(root).top) || 0;
-        const p = hold > 0 ? (stick - (section.getBoundingClientRect().top + lead)) / hold : 0;
-        const t = clamp((p - 0.04) / 0.84);
-        const tip = first + t * (last - first);
-        const n = p <= 0 ? 0 : layout.ys.filter((y) => y <= tip + 1).length;
-        return draw(t, n, false);
-      }
-
-      // Unpinned: the line's tip sits on the reading line.
+      // The line's tip sits on the reading line.
       const line = readingLine();
       const top = map.getBoundingClientRect().top;
       const past = list.getBoundingClientRect().bottom < line;
@@ -184,7 +138,7 @@ export function Approach() {
       still.removeEventListener("change", wake);
       cancelAnimationFrame(frame);
     };
-  }, [layout, live]);
+  }, [layout]);
 
   // The habit in hand; none before the first or once all three have been read.
   const current = pastEnd ? 0 : reached;
@@ -195,14 +149,14 @@ export function Approach() {
       title="How I work"
       intro="I play chess, and the habits carry over to code: read the position, choose with reasons, then finish cleanly."
     >
-      <div
-        className={`approach${live ? " is-live" : ""}`}
-        ref={rootRef}
-        data-current={current || undefined}
-      >
+      <div className="approach" ref={rootRef} data-current={current || undefined}>
         <ol className="principles" ref={listRef}>
           {STEPS.map((s, i) => (
-            <li key={s.phase} data-on={current === i + 1 || undefined}>
+            <li
+              key={s.phase}
+              data-on={current === i + 1 || undefined}
+              data-ahead={(current > 0 && i + 1 > current) || undefined}
+            >
               <span className="principle-num">
                 0{i + 1} · {s.phase}
               </span>

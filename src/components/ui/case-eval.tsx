@@ -43,13 +43,17 @@ export function CaseEval({ metric, sample }: { metric: Metric; sample: boolean }
 
   return (
     <div className={`case-eval${from && to ? "" : " case-eval-words"}`} ref={ref}>
-      <div
-        className="eval-bar"
-        role="img"
-        aria-label={`${metric.label || "It"} went from ${metric.before} to ${metric.after}${sample ? " (sample figures)" : ""}`}
-      >
-        <span ref={barRef} style={{ transform: `scaleY(${metric.share})` }} />
-      </div>
+      {/* The bar only where there are figures; a share drawn beside words would imply a
+          number that isn't there. */}
+      {from && to ? (
+        <div
+          className="eval-bar"
+          role="img"
+          aria-label={`${metric.label || "It"} went from ${metric.before} to ${metric.after}${sample ? " (sample figures)" : ""}`}
+        >
+          <span ref={barRef} style={{ transform: `scaleY(${metric.share})` }} />
+        </div>
+      ) : null}
       <dl>
         <div>
           <dt>{metric.label ? `${metric.label} before` : "Before"}</dt>

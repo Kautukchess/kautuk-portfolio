@@ -405,32 +405,64 @@ em {
 }
 
 .theme-toggle {
+  /* Each pawn's square. Phones get 44px, the size of every other tap target there. */
+  --pawn: 38px;
+  position: relative;
   display: inline-flex;
   padding: 3px;
   border: 1px solid var(--board-line-strong);
   border-radius: 999px;
 }
 
+/* The selected side: one marker under the pawns. It follows html.dark, so a stored dark mode
+   paints in place on load, and it slides as its own part of the theme switch. */
+.theme-toggle-marker {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--pawn);
+  height: var(--pawn);
+  border-radius: 999px;
+  background: var(--board-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--board-line-strong);
+  pointer-events: none;
+  view-transition-name: theme-marker;
+}
+
+.dark .theme-toggle-marker {
+  transform: translateX(var(--pawn));
+}
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    --pawn: 44px;
+  }
+}
+
 .theme-toggle button {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: var(--pawn);
+  height: var(--pawn);
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--color-foreground);
+  position: relative;
   cursor: pointer;
-  transition: background-color 0.2s var(--ease-out);
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.16s var(--ease-out);
 }
 
-.theme-toggle button:hover {
-  background: var(--board-accent-wash);
+.theme-toggle button:active {
+  transform: scale(0.94);
 }
 
-.theme-toggle button[aria-pressed="true"] {
-  background: var(--board-accent-wash);
-  box-shadow: inset 0 0 0 1px var(--board-line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle button[aria-pressed="false"]:hover {
+    background: var(--board-accent-wash);
+  }
 }
 
 .theme-toggle svg {
@@ -515,6 +547,40 @@ em {
   text-decoration: none;
 }
 
+/* Opening only: each link fades up 40ms after the one before. Closed, they reset at once. */
+.menu-panel :is(li, .menu-cta) {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.menu-panel[data-open] :is(li, .menu-cta) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.menu-panel[data-open] li:nth-child(2) {
+  transition-delay: 40ms;
+}
+.menu-panel[data-open] li:nth-child(3) {
+  transition-delay: 80ms;
+}
+.menu-panel[data-open] li:nth-child(4) {
+  transition-delay: 120ms;
+}
+.menu-panel[data-open] li:nth-child(5) {
+  transition-delay: 160ms;
+}
+.menu-panel[data-open] li:nth-child(6) {
+  transition-delay: 200ms;
+}
+.menu-panel[data-open] li:nth-child(n + 7),
+.menu-panel[data-open] .menu-cta {
+  transition-delay: 240ms;
+}
+
 .menu-cta {
   display: inline-flex;
   margin-top: 20px;
@@ -524,7 +590,8 @@ em {
 
 @media (prefers-reduced-motion: reduce) {
   .menu-panel,
-  .menu-panel[data-open] {
+  .menu-panel[data-open],
+  .menu-panel :is(li, .menu-cta) {
     transform: none;
   }
 
@@ -659,6 +726,12 @@ main > * {
 .theme-toggle svg {
   width: 22px;
   height: 22px;
+}
+
+/* No single word left alone on a paragraph's last line. */
+p,
+li {
+  text-wrap: pretty;
 }
 
 h1,
@@ -813,7 +886,13 @@ html {
   display: grid;
   gap: 6px;
   padding: 20px 22px;
-  transition: background-color 200ms ease;
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.door:active {
+  transform: scale(0.985);
 }
 
 .door + .door {
@@ -891,6 +970,13 @@ html {
   justify-self: end;
   width: 100%;
   max-width: 480px;
+}
+
+/* On phones the code card only repeats the badge above it, and pushes the stats down. */
+@media (max-width: 767px) {
+  .hero-visual {
+    display: none;
+  }
 }
 
 /* Profile as code: an editor-style card. Tilts slightly toward the pointer on desktop. */
@@ -982,22 +1068,66 @@ html {
   letter-spacing: -0.03em;
 }
 
-.facts span {
+.facts li > span {
   color: var(--color-ink-soft);
   font-size: 15px;
 }
 
-/* Hero entrance: once, on load. Pure CSS, so it also runs without JavaScript. */
-@keyframes enter-rise {
+/* Stats: each number counts up once, when it is on screen, 80ms after the one before. The
+   digits are a counter on a registered integer, so the browser animates them with no script;
+   screen readers get the plain value. Where @property is missing the number simply appears. */
+@property --fact-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes fact-count {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    --fact-n: 0;
   }
 }
 
-@keyframes enter-fade {
+.facts li:nth-child(2) {
+  --d: 80ms;
+}
+
+.facts li:nth-child(3) {
+  --d: 160ms;
+}
+
+.facts li:nth-child(4) {
+  --d: 240ms;
+}
+
+.fact-count {
+  --fact-n: var(--to);
+  counter-reset: fact var(--fact-n);
+  font-variant-numeric: tabular-nums;
+  /* A gentle ease-out (cubic), so each step of a small count gets a visible beat. */
+  animation: fact-count 1200ms cubic-bezier(0.33, 1, 0.68, 1) calc(300ms + var(--d, 0ms)) both;
+}
+
+.fact-count::before {
+  content: counter(fact);
+}
+
+/* A number below the fold on load (hero.tsx) waits, off screen, then counts as soon as it is
+   fully in view. Each number on its own: on a phone the second row can arrive later. */
+.facts li[data-wait] .fact-count {
+  --fact-n: 0;
+  animation: none;
+}
+
+.facts li[data-go] .fact-count {
+  animation-delay: calc(80ms + var(--d, 0ms));
+}
+
+/* Hero entrance: once, on load. Pure CSS, so it also runs without JavaScript. Only position
+   moves: the words are readable from the first frame, even if the page is captured early. */
+@keyframes enter-rise {
   from {
-    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
@@ -1166,7 +1296,9 @@ main > .section:nth-of-type(even) {
   opacity: 0.55;
 }
 
-.service-move {
+/* Scoped to .services so the card paragraph rule below doesn't override it. */
+.services .service-move {
+  max-width: none;
   margin: 0 0 24px;
   color: var(--board-accent);
   font: 500 13px/1.4 var(--font-code);
@@ -1396,7 +1528,6 @@ main > .section:nth-of-type(even) {
   gap: 4px;
   padding: 28px 0 28px 20px;
   border-top: 1px solid var(--board-line-strong);
-  transition: opacity 400ms ease;
 }
 
 .principles li:last-child {
@@ -1419,8 +1550,10 @@ main > .section:nth-of-type(even) {
   transform: scaleY(1);
 }
 
-.approach[data-current] .principles li:not([data-on]) {
-  opacity: 0.55;
+/* Steps not reached yet: only the title steps back, in the soft ink (still AA). The words
+   stay at full strength, and steps already read stay as they are. */
+.approach[data-current] .principles li[data-ahead] h3 {
+  color: var(--color-ink-soft);
 }
 
 .principle-num {
@@ -1445,26 +1578,12 @@ main > .section:nth-of-type(even) {
 .principles h3 {
   font-size: 21px;
   font-weight: 600;
+  transition: color 300ms ease;
 }
 
 .principles p {
   margin: 6px 0 0;
   color: var(--color-ink-soft);
-}
-
-/* Pinned (approach.tsx decides when it fits): after the heading scrolls away, the steps and the
-   route hold under the header while the line draws from pawn to king, then the page moves on. */
-.section:has(> .container > .approach.is-live) {
-  height: 260svh;
-}
-
-.section:has(> .container > .approach.is-live) > .container {
-  height: 100%;
-}
-
-.approach.is-live {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
 }
 
 /* The route column: as tall as the habits, a soft card behind the line. */
@@ -1944,30 +2063,94 @@ main > .section:nth-of-type(even) {
   margin-top: 24px;
 }
 
-/* Live sites under a case's result. */
-.case-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  margin: 10px 0 0;
+/* Live sites: a full-width row along the foot of the case, each named with what it is. */
+.case-sites {
+  display: grid;
+  gap: 14px;
+  padding: 24px 32px 28px;
+  border-top: 1px solid var(--board-line-strong);
+}
+
+.case-sites h4 {
+  color: var(--board-accent);
+  font: 600 12px/1.3 var(--font-code);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-sites ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px 24px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.case-links a {
+.case-sites li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.case-sites a {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 32px;
   color: var(--board-accent);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
+.case-sites li > span {
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
 .case-head {
+  position: relative;
+  isolation: isolate;
   padding: 32px 32px 28px;
   border-bottom: 1px solid var(--board-line-strong);
+  overflow: hidden;
+}
+
+/* The case number: an outline behind the heading, on the right. */
+.case-num {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 28px;
+  translate: 0 -50%;
+  color: transparent;
+  font: 500 clamp(96px, 11vw, 160px) / 1 var(--font-serif);
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--board-accent) 40%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Stacking cards: each case pins under the header and the next one slides up over it. On only
+   while a whole card fits on screen (use-case-stack.ts measures it and sets data-stack); a
+   taller card would hide its lower half while pinned, so then the cards scroll normally. Each
+   pins 16px lower than the one before, so the edge of the card underneath stays in view. It
+   follows the scroll directly, nothing plays on its own, so it stays on with reduced motion. */
+#work[data-stack] .case {
+  position: sticky;
+  top: calc(var(--header-h) + 24px + var(--i, 0) * 16px);
+}
+
+#work[data-stack] .case + .case {
+  box-shadow: 0 -18px 40px -28px oklch(0.2 0.01 75 / 0.45);
+}
+
+/* A focused link in a covered card comes to the front, so focus is never hidden (WCAG 2.4.11). */
+#work[data-stack] .case:focus-within {
+  z-index: 1;
 }
 
 .case-meta {
@@ -2103,6 +2286,11 @@ main > .section:nth-of-type(even) {
 }
 
 /* Words instead of figures (no numbers to disclose): smaller, so they fit the panel. */
+/* Words only: no bar, so the before and after take the whole panel. */
+.case-eval-words {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .case-eval-words dd {
   font-size: 20px;
   line-height: 1.2;
@@ -2356,6 +2544,14 @@ main > .section:nth-of-type(even) {
   margin: 0;
   color: var(--field-error);
   font-size: 14px;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 :root {
@@ -2716,8 +2912,14 @@ main > .section:nth-of-type(even) {
 
   .case-head,
   .case-phases > li,
-  .case-eval {
+  .case-eval,
+  .case-sites {
     padding-inline: 20px;
+  }
+
+  /* No room beside the heading: the case number would sit behind the words. */
+  .case-num {
+    display: none;
   }
 
   .contact-form {
@@ -2757,9 +2959,32 @@ main > .section:nth-of-type(even) {
     transition: opacity 400ms ease !important;
   }
 
-  /* Gentler, not zero: the hero still fades in, without movement. */
+  /* The hero simply stands. */
   .hero-copy > *,
   .hero-visual {
-    animation-name: enter-fade;
+    animation: none;
   }
+
+  /* The stats show their value at once. */
+  .fact-count {
+    animation: none;
+  }
+}
+
+/* ---------- Theme switch ----------
+   lib/theme.ts swaps the theme inside a view transition: the page cross-fades once, and
+   element transitions are held off, so no card shows old and new colours together. */
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(theme-marker) {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }

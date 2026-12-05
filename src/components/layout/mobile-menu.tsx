@@ -61,7 +61,7 @@ export function MobileMenu({
       <nav
         id={id}
         className="menu-panel"
-        aria-label="Main"
+        aria-label="Main (menu)"
         data-open={open || undefined}
         inert={!open}
       >

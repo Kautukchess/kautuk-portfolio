@@ -12,7 +12,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function check(values: Record<Field, string>): Errors {
   const errors: Errors = {};
   if (!values.name) errors.name = "Add your name.";
-  if (!EMAIL.test(values.email)) errors.email = "Add an email address I can reply to.";
+  if (!values.email) errors.email = "Add an email address I can reply to.";
+  else if (!EMAIL.test(values.email))
+    errors.email = "That email looks incomplete. Check it reads like name@company.com.";
   if (!values.message) errors.message = "Tell me a little about the role or project.";
   return errors;
 }

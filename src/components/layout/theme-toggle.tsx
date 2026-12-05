@@ -23,7 +23,10 @@ export function ThemeToggle() {
 
   return (
     <div className="theme-toggle" role="group" aria-label="Colour mode">
-      <button type="button" aria-pressed={!dark} onClick={() => choose(false)}>
+      {/* The selected side. It follows the page's dark class, and slides inside the theme
+          switch's view transition (site.css, "Theme switch"). */}
+      <span className="theme-toggle-marker" aria-hidden="true" />
+      <button type="button" aria-pressed={!dark} title="Light mode" onClick={() => choose(false)}>
         {/* white pawn: light mode */}
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -36,7 +39,7 @@ export function ThemeToggle() {
         </svg>
         <span className="sr-only">Light mode</span>
       </button>
-      <button type="button" aria-pressed={dark} onClick={() => choose(true)}>
+      <button type="button" aria-pressed={dark} title="Dark mode" onClick={() => choose(true)}>
         {/* black pawn: dark mode */}
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d={PAWN} fill="currentColor" />

@@ -1,11 +1,9 @@
-import { PortfolioPage } from "@/components/portfolio-page";
-import { pageMetadata } from "@/lib/metadata";
+import { redirect } from "next/navigation";
 
-export const metadata = pageMetadata(
-  "Blog — Kautuk Jain",
-  "Notes by Kautuk Jain on store speed, headless Shopify builds, Core Web Vitals and reading code before changing it.",
-);
-
+/**
+ * The blog is hidden until a real post exists (see `sections` in content/portfolio.ts), so an
+ * old /blog link lands on the home page instead of a missing section.
+ */
 export default function Page() {
-  return <PortfolioPage focus="blog" />;
+  redirect("/");
 }

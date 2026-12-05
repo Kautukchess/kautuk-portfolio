@@ -35,7 +35,7 @@ A web engineer who treats delivery like a chess game: understand the position, c
 ## Brand Commitments
 
 - Name: Kautuk Jain. Role line: SDE-2 · Web.
-- Typography: IBM Plex Sans, IBM Plex Mono, Newsreader (user confirmed: keep).
+- Typography: Geist and Geist Mono on the main site (user confirmed on 2026-12-06: keep). The /board version still uses IBM Plex Sans, IBM Plex Mono and Newsreader.
 - Chess is the binding theme, used boldly.
 - Voice: calm, precise, evidence-first; no invented claims.
 
