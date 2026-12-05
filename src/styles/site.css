@@ -129,46 +129,49 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.165 0.004 260);
-  --foreground: oklch(0.95 0.006 90);
-  --paper: oklch(0.2 0.005 260);
-  --ink-soft: oklch(0.73 0.008 260);
-  --forest: oklch(0.78 0.11 250);
-  --forest-strong: oklch(0.85 0.09 250);
-  --cobalt: oklch(0.82 0.08 225);
-  --cobalt-wash: oklch(0.27 0.03 245);
-  --rule: oklch(0.33 0.006 260);
-  --grid-line: oklch(0.33 0.006 260 / 55%);
-  --card: oklch(0.2 0.005 260);
-  --card-foreground: oklch(0.95 0.006 90);
-  --popover: oklch(0.2 0.005 260);
-  --popover-foreground: oklch(0.95 0.006 90);
-  --primary: oklch(0.78 0.11 250);
-  --primary-foreground: oklch(0.165 0.004 260);
-  --secondary: oklch(0.235 0.005 260);
-  --secondary-foreground: oklch(0.95 0.006 90);
-  --muted: oklch(0.235 0.005 260);
-  --muted-foreground: oklch(0.73 0.008 260);
-  --accent: oklch(0.26 0.03 250);
-  --accent-foreground: oklch(0.85 0.09 250);
+  /* Ink and moss: a warm ink-black ground and warm off-white text, with green kept to the
+     accent, the same way light mode uses its forest green. */
+  --background: oklch(0.17 0.006 75);
+  --foreground: oklch(0.95 0.012 85);
+  --paper: oklch(0.205 0.007 75);
+  --ink-soft: oklch(0.74 0.012 80);
+  --forest: oklch(0.8 0.11 158);
+  --forest-strong: oklch(0.87 0.09 158);
+  /* Code keywords: a warm amber beside the green strings. */
+  --cobalt: oklch(0.84 0.08 75);
+  --cobalt-wash: oklch(0.27 0.035 158);
+  --rule: oklch(0.32 0.008 75);
+  --grid-line: oklch(0.32 0.008 75 / 55%);
+  --card: oklch(0.205 0.007 75);
+  --card-foreground: oklch(0.95 0.012 85);
+  --popover: oklch(0.205 0.007 75);
+  --popover-foreground: oklch(0.95 0.012 85);
+  --primary: oklch(0.8 0.11 158);
+  --primary-foreground: oklch(0.17 0.006 75);
+  --secondary: oklch(0.235 0.008 75);
+  --secondary-foreground: oklch(0.95 0.012 85);
+  --muted: oklch(0.235 0.008 75);
+  --muted-foreground: oklch(0.74 0.012 80);
+  --accent: oklch(0.27 0.035 158);
+  --accent-foreground: oklch(0.87 0.09 158);
   --destructive: oklch(0.7 0.16 25);
-  --destructive-foreground: oklch(0.165 0.004 260);
-  --border: oklch(0.33 0.006 260);
-  --input: oklch(0.33 0.006 260);
-  --ring: oklch(0.78 0.11 250);
-  --chart-1: oklch(0.78 0.11 250);
-  --chart-2: oklch(0.8 0.09 245);
+  --destructive-foreground: oklch(0.17 0.006 75);
+  --border: oklch(0.32 0.008 75);
+  --input: oklch(0.32 0.008 75);
+  --ring: oklch(0.8 0.11 158);
+  --chart-1: oklch(0.8 0.11 158);
+  --chart-2: oklch(0.84 0.08 75);
   --chart-3: oklch(0.82 0.12 80);
   --chart-4: oklch(0.74 0.14 30);
-  --chart-5: oklch(0.78 0.09 205);
-  --sidebar: oklch(0.2 0.005 260);
-  --sidebar-foreground: oklch(0.95 0.006 90);
-  --sidebar-primary: oklch(0.78 0.11 250);
-  --sidebar-primary-foreground: oklch(0.165 0.004 260);
-  --sidebar-accent: oklch(0.26 0.03 250);
-  --sidebar-accent-foreground: oklch(0.85 0.09 250);
-  --sidebar-border: oklch(0.33 0.006 260);
-  --sidebar-ring: oklch(0.78 0.11 250);
+  --chart-5: oklch(0.78 0.09 130);
+  --sidebar: oklch(0.205 0.007 75);
+  --sidebar-foreground: oklch(0.95 0.012 85);
+  --sidebar-primary: oklch(0.8 0.11 158);
+  --sidebar-primary-foreground: oklch(0.17 0.006 75);
+  --sidebar-accent: oklch(0.27 0.035 158);
+  --sidebar-accent-foreground: oklch(0.87 0.09 158);
+  --sidebar-border: oklch(0.32 0.008 75);
+  --sidebar-ring: oklch(0.8 0.11 158);
 }
 
 /* ==========================================================================
@@ -192,12 +195,12 @@
 
 .dark {
   --board-accent: var(--forest);
-  --board-accent-wash: oklch(0.78 0.11 250 / 0.09);
-  --board-line: oklch(0.95 0.006 90 / 0.07);
-  --board-line-strong: oklch(0.95 0.006 90 / 0.16);
-  --square-light: oklch(0.95 0.006 90 / 0.045);
-  --square-dark: oklch(0.78 0.11 250 / 0.12);
-  --rank-dark: oklch(0.95 0.006 90 / 0.028);
+  --board-accent-wash: oklch(0.8 0.11 158 / 0.1);
+  --board-line: oklch(0.95 0.012 85 / 0.07);
+  --board-line-strong: oklch(0.95 0.012 85 / 0.16);
+  --square-light: oklch(0.95 0.012 85 / 0.045);
+  --square-dark: oklch(0.8 0.11 158 / 0.12);
+  --rank-dark: oklch(0.95 0.012 85 / 0.028);
   --square-ink: var(--forest);
 }
 
