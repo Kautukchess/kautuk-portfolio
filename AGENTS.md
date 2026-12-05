@@ -38,3 +38,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Contact form email
+
+The contact form (`src/components/ui/contact-form.tsx`) posts JSON to the Route Handler
+`src/app/api/contact/route.ts`, which sends the message through Resend. Shared limits and the
+enquiry types live in `src/lib/contact.ts`; the rate limiter is `src/lib/rate-limit.ts`.
+
+- **Checks in the route:** same-origin request, body under 10 KB, Zod schema, honeypot field and
+  minimum fill time (bots get a quiet success), 5 sends per IP per 10 minutes, then the send with
+  `replyTo` set to the visitor and an idempotency key so a repeated message sends once.
+- **Secrets:** only in environment variables, read on the server. See `.env.example`.
+- **Setup:**
+  1. Create a Resend account and an API key with sending access.
+  2. Add `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) in Vercel →
+     Project → Settings → Environment Variables, for Production and Preview; locally in
+     `.env.local`.
+  3. With the default `onboarding@resend.dev` sender, Resend delivers only to the Resend account's
+     own email, so sign up with the inbox that should receive messages, or verify a domain and set
+     `CONTACT_FROM_EMAIL`.
+  4. For rate limiting shared across instances, add an Upstash Redis database (Vercel → Storage)
+     so `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `_TOKEN`) are set.
+  5. Redeploy after changing environment variables.

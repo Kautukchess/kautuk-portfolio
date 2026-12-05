@@ -2606,6 +2606,7 @@ main > .section:nth-of-type(even) {
 }
 
 .contact-form input,
+.contact-form select,
 .contact-form textarea {
   width: 100%;
   min-height: 46px;
@@ -2618,6 +2619,7 @@ main > .section:nth-of-type(even) {
 }
 
 .contact-form input:focus-visible,
+.contact-form select:focus-visible,
 .contact-form textarea:focus-visible {
   border-color: var(--board-accent);
   outline: 1px solid var(--board-accent);
@@ -2664,6 +2666,26 @@ main > .section:nth-of-type(even) {
   margin: 0;
   color: var(--color-ink-soft);
   font-size: 14px;
+}
+
+.form-note-error {
+  color: var(--field-error);
+}
+
+/* While sending, or once sent, the button stays in place but shows it will not send again. */
+.contact-send button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* The honeypot field: out of sight and reach for people; bots still find it in the markup. */
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Footer ---------- */
