@@ -1265,6 +1265,44 @@ main > .section:nth-of-type(even) {
   letter-spacing: -0.035em;
 }
 
+/* Section label (section.tsx): the move and a short name, running up the outer side of the
+   page's left line beside the heading, the way coordinates sit on the edge of a board. The line
+   turns accent for the label's length: the label's border lies exactly on it. The label is turned
+   180deg to read upward, so its left border and padding land on the right, against the line. */
+.section-head h2 {
+  position: relative;
+}
+
+.section-label {
+  position: absolute;
+  top: 2px;
+  right: calc(100% + var(--cell-pad) - 1px);
+  padding-left: 6px;
+  border-left: 1px solid var(--board-accent);
+  color: var(--board-accent);
+  font: 500 12px/1 var(--font-code);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Tablets have about 15px outside the line: the label slims to fit it. */
+@media (max-width: 1023px) {
+  .section-label {
+    padding-left: 3px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Phones have only 6px outside the line, too little for any text, so the label is left out. */
+@media (max-width: 600px) {
+  .section-label {
+    display: none;
+  }
+}
+
 .section-head p {
   max-width: 52ch;
   margin: 0;

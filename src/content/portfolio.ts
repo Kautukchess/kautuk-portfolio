@@ -258,17 +258,21 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
-/** Page sections in order. Each with a nav label appears in the header. */
+/**
+ * Page sections in order. Each with a nav label appears in the header. Each section after the
+ * hero carries a label on the page's left line: its move and a short name. The moves are one
+ * pawn marching up the e-file, a square a section, until it promotes at Contact (6. e8=Q).
+ */
 export const sections = [
-  { id: "top", nav: null },
-  { id: "about", nav: "Experience" },
-  { id: "skills", nav: null },
-  { id: "approach", nav: "Approach" },
-  { id: "work", nav: "Work" },
-  { id: "services", nav: "Services" },
+  { id: "top", nav: null, label: null },
+  { id: "about", nav: "Experience", label: "1. e3 · Experience" },
+  { id: "skills", nav: null, label: "2. e4 · Tools" },
+  { id: "approach", nav: "Approach", label: "3. e5 · Approach" },
+  { id: "work", nav: "Work", label: "4. e6 · Work" },
+  { id: "services", nav: "Services", label: "5. e7 · Services" },
   // The blog returns (section, nav item and /blog route) once a real post exists; the sample
   // posts in blogPosts are kept for it and for the /board version.
-  { id: "contact", nav: "Contact" },
+  { id: "contact", nav: "Contact", label: "6. e8=Q · Contact" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
