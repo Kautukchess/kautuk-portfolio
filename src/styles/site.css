@@ -972,13 +972,6 @@ html {
   max-width: 480px;
 }
 
-/* On phones the code card only repeats the badge above it, and pushes the stats down. */
-@media (max-width: 767px) {
-  .hero-visual {
-    display: none;
-  }
-}
-
 /* Profile as code: an editor-style card. Tilts slightly toward the pointer on desktop. */
 .code-card {
   margin: 0;
@@ -997,23 +990,41 @@ html {
 }
 
 .code-card-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--board-line-strong);
   background: var(--board-accent-wash);
 }
 
+/* Window controls in their real colours (close, minimise, zoom). */
 .code-card-bar i {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--board-line-strong);
+  box-shadow: inset 0 0 0 0.5px oklch(0 0 0 / 0.2);
 }
 
+.code-card-bar .tl-close {
+  background: #ff5f57;
+}
+
+.code-card-bar .tl-min {
+  background: #febc2e;
+}
+
+.code-card-bar .tl-max {
+  background: #28c840;
+}
+
+/* The file name sits in the middle of the title bar, as on a real window. */
 .code-card-bar span {
-  margin-left: 10px;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
   color: var(--color-ink-soft);
   font: 500 12px/1 var(--font-code);
 }
@@ -1151,8 +1162,32 @@ html {
   animation-delay: 240ms;
 }
 
-.hero-visual {
-  animation: enter-rise 760ms var(--ease-out) 200ms both;
+/* Code card opens: once, on load, with the Mac "scale" effect. The window zooms out of a point
+   at its bottom centre, where a Dock icon would sit, to its full size; then the code lines come
+   in one after another. Pure CSS, so it runs while the page is still busy. */
+.code-open {
+  transform-origin: 50% 100%;
+  animation: code-open 520ms var(--ease-out) 250ms both;
+}
+
+@keyframes code-open {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+.code-line {
+  animation: code-line 300ms var(--ease-out) calc(650ms + var(--n, 0) * 45ms) both;
+}
+
+@keyframes code-line {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -1451,8 +1486,24 @@ main > .section:nth-of-type(even) {
     border-left: 0;
   }
 
-  .tool-sq:nth-child(n + 4) {
+  /* Every square is boxed in. The frame and each rank's own rules already draw the outer
+     edges, so a square adds only the sides nothing else draws, and no side gets two lines. */
+  .tool-sq {
     border-top: 1px solid var(--board-line);
+  }
+
+  /* The last square of a short row closes its open right side. */
+  .tool-sq:nth-last-child(1 of .tool-sq:not(.tool-sq-empty)):not(:nth-child(3n)) {
+    border-right: 1px solid var(--board-line);
+  }
+
+  /* A square with no square under it, above a short last row, closes its bottom. The last
+     row itself sits on the rank's rule. */
+  .tool-sq:nth-last-child(-n + 3 of .tool-sq:not(.tool-sq-empty)):not(
+      :nth-child(3n + 1):nth-last-child(-n + 3 of .tool-sq:not(.tool-sq-empty)),
+      :nth-child(3n + 1):nth-last-child(-n + 3 of .tool-sq:not(.tool-sq-empty)) ~ .tool-sq
+    ) {
+    border-bottom: 1px solid var(--board-line);
   }
 
   .tool-sq {
@@ -2824,9 +2875,10 @@ main > .section:nth-of-type(even) {
     font-size: 17px;
   }
 
+  /* Sized to the screen, so the longest line (42 characters) fits without a scrollbar. */
   .code-card pre {
     padding: 16px;
-    font-size: 12.5px;
+    font-size: min(12.5px, 3.05vw);
   }
 
   .facts {
@@ -2961,7 +3013,8 @@ main > .section:nth-of-type(even) {
 
   /* The hero simply stands. */
   .hero-copy > *,
-  .hero-visual {
+  .code-open,
+  .code-line {
     animation: none;
   }
 
