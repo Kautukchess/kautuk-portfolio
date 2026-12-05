@@ -7,7 +7,11 @@ export function SiteFooter() {
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <a href="#top">Back to top</a>
+        <ul className="site-footer-links">
+          <li>
+            <a href="#top">Back to top</a>
+          </li>
+        </ul>
       </div>
     </footer>
   );

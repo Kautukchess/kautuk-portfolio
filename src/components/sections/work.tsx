@@ -32,12 +32,14 @@ export function Work() {
                   <span>Middlegame</span> What I did
                 </h4>
                 <p className="case-move">
-                  <b aria-label="Best move">!!</b>
+                  <b aria-hidden="true">!!</b>
+                  <span className="sr-only">Best move: </span>
                   <span>{c.chosen}</span>
                 </p>
                 {c.ruledOut ? (
                   <p className="case-move case-move-dubious">
-                    <b aria-label="Ruled out">?!</b>
+                    <b aria-hidden="true">?!</b>
+                    <span className="sr-only">Ruled out: </span>
                     <span>{c.ruledOut}</span>
                   </p>
                 ) : null}

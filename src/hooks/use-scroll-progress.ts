@@ -28,6 +28,10 @@ export function useScrollProgress(
 
     const target = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
+      // Near the foot of the page the element may never rise to `end`: once the page can't
+      // scroll further and it is on screen, show it in full so nothing is left faded.
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd && top < 1) return 1;
       return Math.min(1, Math.max(0, (start - top) / (start - end)));
     };
     const tick = () => {

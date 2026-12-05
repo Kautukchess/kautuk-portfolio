@@ -9,7 +9,13 @@ type Link = { href: string; label: string };
  * under the header. Closes on a link tap, Escape, a tap outside, or when the screen widens
  * back to the desktop header.
  */
-export function MobileMenu({ links, cta }: { links: Link[]; cta: Link & { arrow: string } }) {
+export function MobileMenu({
+  links,
+  cta,
+}: {
+  links: Link[];
+  cta: Link & { arrow: string; download: boolean };
+}) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -68,7 +74,12 @@ export function MobileMenu({ links, cta }: { links: Link[]; cta: Link & { arrow:
             </li>
           ))}
         </ul>
-        <a className="text-action menu-cta" href={cta.href} onClick={() => setOpen(false)}>
+        <a
+          className="text-action menu-cta"
+          href={cta.href}
+          download={cta.download || undefined}
+          onClick={() => setOpen(false)}
+        >
           {cta.label} <span aria-hidden="true">{cta.arrow}</span>
         </a>
       </nav>

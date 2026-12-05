@@ -4,9 +4,10 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { profile, sections } from "@/content/portfolio";
 
 const links = sections.filter((s) => s.nav).map((s) => ({ href: `#${s.id}`, label: s.nav! }));
+/** The header's one action: download the résumé once it is supplied, until then get in touch. */
 const cta = profile.resumeUrl
-  ? { href: profile.resumeUrl, label: "Résumé", arrow: "↓" }
-  : { href: "#contact", label: "Let’s talk", arrow: "↗" };
+  ? { href: profile.resumeUrl, label: "Résumé", arrow: "↓", download: true }
+  : { href: "#contact", label: "Let’s talk", arrow: "↗", download: false };
 
 export function SiteHeader() {
   return (
@@ -29,7 +30,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <ThemeToggle />
-        <a className="text-action header-cta" href={cta.href}>
+        <a className="text-action header-cta" href={cta.href} download={cta.download || undefined}>
           {cta.label} <span aria-hidden="true">{cta.arrow}</span>
         </a>
         <MobileMenu links={links} cta={cta} />

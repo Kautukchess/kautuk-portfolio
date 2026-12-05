@@ -1874,14 +1874,14 @@ main > .section:nth-of-type(even) {
   font: 500 12px/1 var(--font-code);
 }
 
-/* Live: roles ahead of the marker wait, dimmed. Without JavaScript all show in full. */
-.timeline.is-live .timeline-when,
-.timeline.is-live .timeline-body {
-  transition: opacity 0.4s var(--ease-out);
+/* Live: roles ahead of the marker wait in the softer ink. They are quieter, never fainter
+   than WCAG's 4.5:1, so every role stays readable. Without JavaScript all show in full. */
+.timeline.is-live :is(.timeline-body h3, .timeline-highlights li) {
+  transition: color 0.4s var(--ease-out);
 }
 
-.timeline.is-live > li:not([data-reached]) :is(.timeline-when, .timeline-body) {
-  opacity: 0.45;
+.timeline.is-live > li:not([data-reached]) :is(.timeline-body h3, .timeline-highlights li) {
+  color: var(--color-ink-soft);
 }
 
 .timeline.is-live > li[data-reached] .timeline-dot {
@@ -1945,13 +1945,16 @@ main > .section:nth-of-type(even) {
 .case-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 14px 0 0;
+  gap: 0 20px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .case-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: var(--board-accent);
   font-weight: 500;
   text-decoration: underline;
@@ -2177,6 +2180,50 @@ main > .section:nth-of-type(even) {
   align-items: start;
 }
 
+/* Desktop: heading, intro, email and links in one left column; the form beside them,
+   level with the heading. */
+@media (min-width: 961px) {
+  .section-contact > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .section-contact .section-head {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 40px;
+  }
+
+  .section-contact .section-head p {
+    margin-top: 20px;
+  }
+
+  .contact {
+    display: contents;
+  }
+
+  .contact-side {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .contact-form {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.contact-label {
+  margin: 0 0 6px;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-code);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .contact-email {
   display: inline-flex;
   align-items: center;
@@ -2191,13 +2238,68 @@ main > .section:nth-of-type(even) {
   text-decoration-color: currentColor;
 }
 
-.contact-links {
+/* Résumé, LinkedIn and GitHub as one family of outlined buttons. */
+.contact-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
-  margin: 16px 0 0;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-icons {
+  display: flex;
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.contact-resume,
+.contact-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: 6px;
+  color: var(--color-foreground);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.contact-resume {
+  width: auto;
+  padding: 0 16px 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contact-resume svg,
+.contact-icons svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-resume:hover,
+  .contact-icons a:hover {
+    border-color: var(--board-accent);
+    background: var(--board-accent-wash);
+    color: var(--board-accent);
+    transform: translateY(-2px);
+  }
+}
+
+.contact-resume:active,
+.contact-icons a:active {
+  transform: scale(0.96);
 }
 
 .contact-where {
@@ -2207,15 +2309,18 @@ main > .section:nth-of-type(even) {
 
 .contact-form {
   display: grid;
-  gap: 16px;
+  gap: 18px;
   padding: 28px;
   border: 1px solid var(--board-line-strong);
   border-radius: 6px;
 }
 
-.contact-form label {
+.contact-field {
   display: grid;
   gap: 6px;
+}
+
+.contact-field label {
   font-size: 15px;
   font-weight: 500;
 }
@@ -2239,14 +2344,38 @@ main > .section:nth-of-type(even) {
   outline-offset: 0;
 }
 
-.contact-form button {
+.contact-form .contact-field [aria-invalid="true"] {
+  border-color: var(--field-error);
+}
+
+/* A problem, said under its own field. */
+.field-error {
+  margin: 0;
+  color: var(--field-error);
+  font-size: 14px;
+}
+
+:root {
+  --field-error: oklch(0.55 0.19 27);
+}
+
+.dark {
+  --field-error: oklch(0.72 0.15 27);
+}
+
+.contact-send {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-send button {
   justify-self: start;
 }
 
 .form-note {
   margin: 0;
   color: var(--color-ink-soft);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* ---------- Footer ---------- */
@@ -2269,11 +2398,27 @@ main > .section:nth-of-type(even) {
   margin: 0;
 }
 
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
 .site-footer a {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
-  margin-left: auto;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover {
+    color: var(--color-foreground);
+  }
 }
 
 /* ---------- 404 ---------- */
@@ -2406,9 +2551,10 @@ main > .section:nth-of-type(even) {
   transition-delay: 240ms;
 }
 
-/* Contact: the heading lights up word by word as it is scrolled into reading position. */
+/* Contact: the heading lights up word by word as it is scrolled into reading position. Words
+   waiting their turn never drop below 0.7, which keeps this large text above 3:1 (WCAG). */
 .scroll-word {
-  opacity: clamp(0.16, calc(var(--read, 99) - var(--i, 0)), 1);
+  opacity: clamp(0.7, calc(var(--read, 99) - var(--i, 0)), 1);
   transition: opacity 150ms linear;
 }
 
@@ -2575,7 +2721,7 @@ main > .section:nth-of-type(even) {
     padding: 20px;
   }
 
-  .contact-form button {
+  .contact-send button {
     justify-self: stretch;
   }
 
@@ -2583,7 +2729,7 @@ main > .section:nth-of-type(even) {
     font-size: 18px;
   }
 
-  .site-footer a {
+  .site-footer-links {
     margin-left: 0;
   }
 }

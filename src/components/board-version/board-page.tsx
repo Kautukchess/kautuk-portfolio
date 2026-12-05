@@ -274,8 +274,8 @@ export function BoardPage({ focus }: { focus?: SectionId }) {
               chose and the one I turned down, and how it ended.
             </p>
           </header>
-          {caseStudies.map((c) => (
-            <article className="game" key={c.title} aria-labelledby={`game-${c.title.length}`}>
+          {caseStudies.map((c, i) => (
+            <article className="game" key={c.title} aria-labelledby={`game-${i}`}>
               <dl className="game-meta">
                 <div>
                   <dt>Client</dt>
@@ -297,28 +297,30 @@ export function BoardPage({ focus }: { focus?: SectionId }) {
                   <dd>{c.year}</dd>
                 </div>
               </dl>
-              <h3 className="game-title" id={`game-${c.title.length}`}>
+              <h3 className="game-title" id={`game-${i}`}>
                 {c.title}
               </h3>
               <div className="game-phases">
-                <section className="phase" aria-label="Opening">
+                <section className="phase">
                   <h4>Opening</h4>
                   <p>{c.problem}</p>
                 </section>
-                <section className="phase" aria-label="Middlegame">
+                <section className="phase">
                   <h4>Middlegame</h4>
                   <p className="move">
-                    <b aria-label="Best move">!!</b>
+                    <b aria-hidden="true">!!</b>
+                    <span className="sr-only">Best move: </span>
                     <span>{c.chosen}</span>
                   </p>
                   {c.ruledOut ? (
                     <p className="move move-dubious">
-                      <b aria-label="Dubious move">?!</b>
+                      <b aria-hidden="true">?!</b>
+                      <span className="sr-only">Dubious move: </span>
                       <span>{c.ruledOut}</span>
                     </p>
                   ) : null}
                 </section>
-                <section className="phase" aria-label="Endgame">
+                <section className="phase">
                   <h4>Endgame</h4>
                   <p>{c.result}</p>
                   {c.links?.map((l) => (

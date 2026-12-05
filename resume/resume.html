@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!--
+  Source for public/kautuk-jain-resume.pdf. Every fact here matches src/content/portfolio.ts.
+  Two-column layout after the old résumé, without the photo.
+  To rebuild after an edit, from the portfolio folder:
+    "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer
+      --print-to-pdf="public\kautuk-jain-resume.pdf" "resume\resume.html"
+  Icons: Lucide (lucide.dev), ISC licence, Copyright (c) Lucide Icons and Contributors.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kautuk Jain — Résumé</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 210mm;
+        margin: 0 auto;
+        color: #1b1b1b;
+        font: 9.2pt/1.36 "Open Sans", "Segoe UI", Arial, sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+      }
+
+      .top {
+        padding: 13mm 12mm 6mm;
+      }
+
+      h1 {
+        font-size: 27pt;
+        font-weight: 400;
+        line-height: 1.05;
+      }
+
+      .role {
+        margin-top: 2pt;
+        color: #6b6b6b;
+        font-size: 13pt;
+      }
+
+      .summary {
+        margin-top: 6pt;
+      }
+
+      .band {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 28pt;
+        padding: 6pt 12mm;
+        background: #ececec;
+        font-size: 8.8pt;
+        white-space: nowrap;
+      }
+
+      .band a,
+      .band span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5pt;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .band svg {
+        width: 10pt;
+        height: 10pt;
+        flex-shrink: 0;
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 9mm;
+        padding: 6mm 12mm 0;
+      }
+
+      h2 {
+        margin: 12pt 0 5pt;
+        font-size: 13.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .col > h2:first-child {
+        margin-top: 0;
+      }
+
+      .item + .item {
+        margin-top: 8pt;
+      }
+
+      h3 {
+        font-size: 11pt;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .org {
+        font-size: 10.5pt;
+      }
+
+      .when {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1pt;
+        color: #6b6b6b;
+        font-size: 8.5pt;
+        font-style: italic;
+      }
+
+      ul {
+        margin-top: 3pt;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        position: relative;
+        padding-left: 11pt;
+      }
+
+      li::before {
+        content: "";
+        position: absolute;
+        top: 0.68em;
+        left: 0;
+        width: 6pt;
+        border-top: 1.2pt solid #1b1b1b;
+      }
+
+      li + li {
+        margin-top: 2pt;
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5pt;
+      }
+
+      .pills span {
+        padding: 2.5pt 7pt;
+        border-radius: 3pt;
+        background: #8a8a8a;
+        color: #fff;
+        font-size: 9pt;
+      }
+
+      .pills-outline span {
+        border: 0.8pt solid #1b1b1b;
+        background: none;
+        color: #1b1b1b;
+      }
+
+      .label {
+        margin: 7pt 0 4pt;
+        color: #6b6b6b;
+        font-size: 8.5pt;
+        font-style: italic;
+      }
+
+      .label:first-of-type {
+        margin-top: 0;
+      }
+
+      .project h3 {
+        font-size: 10.5pt;
+        font-weight: 400;
+      }
+
+      .project ul {
+        font-size: 8.7pt;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>Kautuk Jain</h1>
+      <p class="role">SDE-2 · Web Developer</p>
+      <p class="summary">
+        Web developer with 5+ years building fast, search-friendly websites and online stores in
+        Next.js, React, WordPress and Shopify. Now SDE-2 at SaaS Labs, owning web work end to end
+        and building AI agent workflows for code review and multilingual content.
+      </p>
+    </div>
+
+    <div class="band">
+      <a href="mailto:kautukjain2856@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+        kautukjain2856@gmail.com
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+        Bengaluru
+      </span>
+      <a href="https://www.linkedin.com/in/kautuk-jain-a7617421a/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+        linkedin.com/in/kautuk-jain-a7617421a
+      </a>
+      <a href="tel:+918435917503">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg>
+        +91 84359 17503
+      </a>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h2>Work experience</h2>
+
+        <section class="item">
+          <h3>SDE-2 · Web</h3>
+          <p class="org">SaaS Labs</p>
+          <p class="when"><span>10/2026 – Present</span><span>Bengaluru</span></p>
+          <ul>
+            <li>
+              Made our blog multilingual with an agent workflow that translates each post, checks
+              facts against our branding and uses the marketing team’s own wording.
+            </li>
+            <li>AI-assisted workflows across page building, code review, releases and tracking.</li>
+          </ul>
+        </section>
+
+        <section class="item">
+          <h3>SDE-1 · Web</h3>
+          <p class="org">SaaS Labs</p>
+          <p class="when"><span>06/2025 – 10/2026</span><span>Bengaluru</span></p>
+          <ul>
+            <li>
+              Built and optimised marketing websites and landing pages in Next.js, JavaScript, HTML
+              and SCSS with the marketing team.
+            </li>
+            <li>Page speed and front-end performance, with strong structure and technical SEO.</li>
+            <li>Pixel-perfect, responsive and accessible interfaces from design requirements.</li>
+            <li>WordPress for site builds and content; Gulp and Nunjucks for builds.</li>
+          </ul>
+        </section>
+
+        <section class="item">
+          <h3>Web Developer</h3>
+          <p class="org">Exactink Tech Solutions LLP</p>
+          <p class="when"><span>04/2022 – 06/2025</span><span>Indore</span></p>
+          <ul>
+            <li>Converted UI/UX designs into pixel-perfect, responsive pages.</li>
+            <li>Built custom WordPress themes and adapted existing ones to each project.</li>
+            <li>Interactive front-ends in React and Angular.</li>
+            <li>Storefront customisations on Shopify and BigCommerce.</li>
+          </ul>
+        </section>
+
+        <section class="item">
+          <h3>Web Designer</h3>
+          <p class="org">Idice Systems and Technologies</p>
+          <p class="when"><span>10/2021 – 03/2022</span><span>Indore</span></p>
+          <ul>
+            <li>Custom client websites in HTML, CSS, JavaScript and Bootstrap.</li>
+            <li>WordPress sites with page builders, so clients could edit their own content.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="col">
+        <h2>Skills</h2>
+        <div class="pills">
+          <span>HTML</span><span>CSS</span><span>SCSS</span><span>JavaScript</span><span>Next.js</span><span>React</span><span>jQuery</span><span>Tailwind CSS</span><span>Bootstrap</span><span>WordPress</span><span>WooCommerce</span><span>BigCommerce</span><span>Git &amp; GitHub</span><span>Gulp</span><span>Nunjucks</span><span>AI agents</span><span>Core Web Vitals</span><span>Technical SEO</span><span>Accessibility</span>
+        </div>
+
+        <h2>Freelance projects</h2>
+        <section class="item project">
+          <h3>Threadune.com (E-commerce)</h3>
+          <ul>
+            <li>
+              Online store on WordPress and WooCommerce, with a custom theme, product pages, cart,
+              checkout and customer accounts.
+            </li>
+          </ul>
+        </section>
+        <section class="item project">
+          <h3>Auleaves.com (E-commerce)</h3>
+          <ul>
+            <li>
+              Online store on WordPress and WooCommerce, with a custom theme, product pages, cart,
+              checkout and customer accounts.
+            </li>
+          </ul>
+        </section>
+        <section class="item project">
+          <h3>AstroChetanJoshi.com</h3>
+          <ul>
+            <li>The official site for an astrologer, on WordPress.</li>
+          </ul>
+        </section>
+
+        <h2>Education</h2>
+        <section class="item">
+          <h3>MCA</h3>
+          <p class="org">LNCT Group of Colleges</p>
+          <p class="when"><span>2021 – 2023</span><span>Bhopal</span></p>
+        </section>
+        <section class="item">
+          <h3>BSc</h3>
+          <p class="org">Dr. Harisingh Gour University</p>
+          <p class="when"><span>2016 – 2019</span><span>Sagar</span></p>
+        </section>
+
+        <h2>Interests</h2>
+        <div class="pills pills-outline"><span>Chess</span></div>
+      </div>
+    </div>
+  </body>
+</html>

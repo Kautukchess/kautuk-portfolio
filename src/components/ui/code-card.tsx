@@ -32,7 +32,8 @@ export function CodeCard() {
         <i />
         <span>kautuk.ts</span>
       </div>
-      <pre>
+      {/* Focusable so keyboard users can scroll it sideways on narrow screens. */}
+      <pre tabIndex={0}>
         <code>
           {LINES.map((line, n) => (
             <span key={n} className="code-line">

@@ -8,10 +8,13 @@ export const profile = {
   role: "SDE-2 · Web",
   location: "Bengaluru, India",
   email: "kautukjain2856@gmail.com",
-  /** Absolute URLs or files in /public, e.g. "/kautuk-jain-resume.pdf". Leave "" until supplied. */
-  resumeUrl: "",
+  /**
+   * Set by next.config.ts: "/kautuk-jain-resume.pdf" once that file is in public/, "" until then,
+   * so the site never links to a missing file.
+   */
+  resumeUrl: process.env.NEXT_PUBLIC_RESUME_URL ?? "",
   linkedinUrl: "https://www.linkedin.com/in/kautuk-jain-a7617421a/",
-  githubUrl: "",
+  githubUrl: "https://github.com/Kautukchess",
 };
 
 export type TimelineEntry = {
