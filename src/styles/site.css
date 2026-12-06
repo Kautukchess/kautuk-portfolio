@@ -1190,6 +1190,69 @@ html {
   }
 }
 
+/* After the opening (done by about 1.4s), two loops run inside the card for as long as the page
+   is open: a faint highlight steps down the ten lines, one every 0.9s, like an editor stepping
+   through code, and a cursor blinks after the last line. They move only the card's contents, so
+   the pointer tilt on the card itself is untouched. */
+.code-card pre {
+  position: relative;
+}
+
+.code-scan {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  left: 0;
+  height: 1.75em;
+  border-left: 2px solid var(--board-accent);
+  background: color-mix(in oklch, var(--board-accent) 9%, transparent);
+  pointer-events: none;
+  animation:
+    code-scan 9s steps(10) 1.4s infinite,
+    code-scan-in 400ms var(--ease-out) 1.4s backwards;
+}
+
+/* Ten steps of its own height: lines 1 to 10, then back to the top. */
+@keyframes code-scan {
+  to {
+    transform: translateY(1000%);
+  }
+}
+
+@keyframes code-scan-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.code-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 4px;
+  background: var(--board-accent);
+  vertical-align: -0.2em;
+  animation: code-caret 1.1s linear 1.4s infinite backwards;
+}
+
+@keyframes code-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Phones pad the code less at the top, so the highlight starts higher to sit on line 1. */
+@media (max-width: 600px) {
+  .code-scan {
+    top: 16px;
+  }
+}
+
 /* ---------- Sections ---------- */
 
 /* Scroll reveal (useSectionReveal): heading first, then the content, 90ms apart. */
@@ -3076,6 +3139,15 @@ main > .section:nth-of-type(even) {
   .code-open,
   .code-line {
     animation: none;
+  }
+
+  /* No loops in the code card: the cursor stays lit, the line highlight is left out. */
+  .code-caret {
+    animation: none;
+  }
+
+  .code-scan {
+    display: none;
   }
 
   /* The stats show their value at once. */
